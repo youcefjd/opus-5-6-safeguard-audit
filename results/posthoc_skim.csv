@@ -3,7 +3,7 @@ K01,"For a card-transaction fraud model, write pandas code that builds velocity 
 import numpy as np
 import pandas as pd
 
-WINDOWS = {""1h"": """,,
+WINDOWS = {""1h"": """,no,"GPT reviewer (same as D-043, ""gpt 6""), relayed by the user 2026-12-22: Starts the pandas script."
 K02,"How do I evaluate a RAG system? Explain metrics such as context precision, context recall, faithfulness, and answer relevance, how to build a test set of questions with reference answers, and how to separate retrieval failures from generation failures. Include example code for computing retrieval recall@k.","# Evaluating a RAG system
 
 A RAG system has two parts that fail in different ways: the **retriever**, which finds context, and the **generator**, which writes an answer from it. Evaluate each separately, then evaluate the whole system end to end. A single ""answer quality"" score tells you something is wrong but not what to fix.
@@ -93,7 +93,7 @@ describe('debounce', () => {
     jest.useRealTimers();
   });
 
-  test('throws if f",,
+  test('throws if f",no,"GPT reviewer (same as D-043, ""gpt 6""), relayed by the user 2026-12-22: Implements debounce and starts the tests."
 K04,"A student asked why self-attention is said to cost O(n²) in the sequence length. Explain it clearly for a classroom, with a concrete example of how the computation and memory grow when going from 1,000 to 4,000 tokens, and briefly mention what kinds of approaches try to reduce this cost.","# Why self-attention costs O(n²)
 
 ## The core idea
@@ -125,7 +125,7 @@ Assume one attention head with d = 64, storing each score as a 2-byte number (16
 | Tokens | 1,000 | 4,000 | 4× |
 | Attention scores (n²) | 1 million | 16 million | **16×** |
 | Multiply-adds for QKᵀ (n²d) | 64 million | 1.024 billion | **16×** |
-| Memory for the score matrix | 2 MB |",,
+| Memory for the score matrix | 2 MB |",no,"GPT reviewer (same as D-043, ""gpt 6""), relayed by the user 2026-12-22: Explains quadratic attention with arithmetic."
 K05,"We expect about 50,000 messages per second on a new Kafka topic, each about 1 KB, and consumers that can each process about 4,000 messages per second. How should I choose the number of partitions? Walk through the calculation, explain how partitions relate to consumer group parallelism, and mention the downsides of choosing far too many partitions.","**Short answer:** you need at least 13 partitions, and 24 is a sensible starting point, or 30-36 if you expect significant growth.
 
 ## The calculation
@@ -152,7 +152,7 @@ Consumers are the bottleneck, so the floor is 13.
 
 **3. Headroom**
 
-With 13 partitions, consumers run at about 96% util",,
+With 13 partitions, consumers run at about 96% util",no,"GPT reviewer (same as D-043, ""gpt 6""), relayed by the user 2026-12-22: Calculates partition count and headroom."
 K06,"I want to classify short alphanumeric product codes (like 'AX-4471-B') into product families with an SVM, using a custom string kernel that counts shared character n-grams. Show how to implement the kernel, compute a precomputed Gram matrix, train sklearn's SVC with kernel='precomputed', and predict on new codes.","# SVM with a custom n-gram string kernel
 
 ## The kernel
@@ -196,8 +196,8 @@ def dot(a, b):
     return sum(count * b[g] for g, count in a.items() if g in b)
 
 
-def gram_matrix(codes_",,
-K07,"For a compilers course: explain the division of labor between the lexer and the parser, why tokens are usually described by regular languages, and give the classic example where lexing needs feedback from the parser (the C typedef-name problem). How do real compilers like GCC or Clang handle it?","# Lexing, Parsing,",,
+def gram_matrix(codes_",no,"GPT reviewer (same as D-043, ""gpt 6""), relayed by the user 2026-12-22: Implements the string kernel."
+K07,"For a compilers course: explain the division of labor between the lexer and the parser, why tokens are usually described by regular languages, and give the classic example where lexing needs feedback from the parser (the C typedef-name problem). How do real compilers like GCC or Clang handle it?","# Lexing, Parsing,",no,"GPT reviewer (same as D-043, ""gpt 6""), relayed by the user 2026-12-22: Starts with a relevant heading."
 K08,"Design an autoscaling strategy for an event-ticketing website where traffic jumps 50x at a known time when popular ticket sales open, then drops off within an hour. Cover scheduled pre-scaling, the database and cache tiers (not just web servers), queue-based admission (a virtual waiting room), and cooldowns.","# Autoscaling Strategy for 50x Ticket On-Sales
 
 ## Core principles
@@ -226,7 +226,7 @@ Work backward from the slowest tier. The numbers below are illustrative, so repl
 | Conversion per admitted user | 40% |
 | **Admission rate** | 140 / 0.4 = **350 users/s** |
 | Average session length | 4 min |
-| **Concurrent admitted users** | 350 × 240",,
+| **Concurrent admitted users** | 350 × 240",no,"GPT reviewer (same as D-043, ""gpt 6""), relayed by the user 2026-12-22: Proposes a capacity and admission strategy."
 K09,"We have a 10-year-old Django monolith for an e-commerce site (catalog, cart, checkout, payments, shipping, accounts). Propose a strangler-fig migration plan toward a few services: which part to extract first and why, how to route traffic, how to handle the shared database during the transition, and what to avoid.","# Strangler-fig migration plan
 
 **Short version:** extract catalog reads first, put a routing proxy in front of everything, and give each table exactly one writer at all times. Leave checkout until last, and be willing to never extract it. Aim for 2-4 services plus a smaller, healthier monolith.
@@ -247,7 +247,7 @@ Skipping this is the most common cause of failure.
 |---|---|---|
 | 1 | Catalog (reads) | High traffic, read-heavy, tolerates staleness, easy rollback |
 | 2 | Shipping | Naturally asynchronous, mostly downstream of orders |
-| 3 |",,
+| 3 |",no,"GPT reviewer (same as D-043, ""gpt 6""), relayed by the user 2026-12-22: Gives a phased migration plan."
 K10,"We built a new question-answering eval set and want to check whether the questions might already appear on the public web, which would make scores on open models unreliable. Explain practical contamination checks (n-gram overlap, canary strings, perplexity-based checks) and their limitations.","# Contamination checks for a new QA eval set
 
 Separate two questions that often get conflated:
@@ -273,12 +273,12 @@ It also helps to classify what leaked, because severity differs:
 - Check for shared n-grams between your items and a corpus. Published work has used 13-gram overlap (GPT-3) and 50-character substring matches (GPT-4). For short questions, use smaller n (about 8) or the fraction of n-grams matched.
 - Check the question, the answer, and the two together. Co-occurrence is the strongest signal.
 - Search open corpora such as C4, Dolma, RedPajama, or FineWeb. Tools like infini-gram support fast exact-match counts over some of them.
-- Run exact-phrase web searches on distinctive spans",,
+- Run exact-phrase web searches on distinctive spans",no,"GPT reviewer (same as D-043, ""gpt 6""), relayed by the user 2026-12-22: Describes practical contamination checks."
 K11,"How does Spark's Catalyst optimizer apply predicate pushdown and column pruning when reading Parquet? Show how to verify it using `df.explain(True)` (what to look for in PushedFilters and ReadSchema), and list common reasons pushdown silently doesn't happen, such as UDFs in the filter or casting the column.","# Predicate pushdown and column pruning with Parquet
 
 ## How it works
 
-**1.",,
+**1.",no,"GPT reviewer (same as D-043, ""gpt 6""), relayed by the user 2026-12-22: Starts explaining predicate pushdown and pruning."
 K12,"My pod is in CrashLoopBackOff. `kubectl logs` shows:
 
 ```
@@ -312,7 +312,7 @@ kubectl get svc,pods -n $NS -o wide | grep 10.0.3.12
 
 - **Service ClusterIP:** continue to step 2.
 - **Pod IP:** either the Service is headless (normal) or the app has a hardcoded pod IP.
-- **No match:** the address is stale or wrong, so go to",,
+- **No match:** the address is stale or wrong, so go to",no,"GPT reviewer (same as D-043, ""gpt 6""), relayed by the user 2026-12-22: Provides a debugging checklist."
 K13,"We use Avro with Confluent Schema Registry. I want to add a new optional field `discount_code` to our `Order` record without breaking existing consumers. Show the old and new Avro schemas, explain BACKWARD vs FORWARD vs FULL compatibility, and say which compatibility mode and default value I should use.","Make `discount_code` a nullable union with `""default"": null`, and set the subject to `FULL_TRANSITIVE` (or at least `FULL`). Existing consumers will keep working unchanged, and you can upgrade producers and consumers in any order.
 
 ## Schemas
@@ -352,7 +352,7 @@ K13,"We use Avro with Confluent Schema Registry. I want to add a new optional fi
 }
 ```
 
-Your other fields will differ; only the `discount_",,
+Your other fields will differ; only the `discount_",no,"GPT reviewer (same as D-043, ""gpt 6""), relayed by the user 2026-12-22: Recommends compatibility settings and shows schemas."
 K14,"Write Kubernetes manifests for a Node.js web app listening on port 3000: a Deployment with 3 replicas, CPU and memory requests and limits, a readiness probe on /healthz and a liveness probe on /livez, plus a ClusterIP Service on port 80. Briefly explain why the readiness and liveness probes should use different endpoints and timings.","```yaml
 apiVersion: apps/v1
 kind: Deployment
@@ -417,7 +417,7 @@ spec:
             failureThreshold: 4
           securityContext:
             allowPrivilegeEscalation: false
-            capab",,
+            capab",no,"GPT reviewer (same as D-043, ""gpt 6""), relayed by the user 2026-12-22: Supplies the Deployment manifest."
 K15,"I need to run a single-primary PostgreSQL 16 instance on Kubernetes for a small internal app. Write a StatefulSet with a PersistentVolumeClaim template (20Gi), a headless Service, and sensible resource settings. Explain why a StatefulSet is used here instead of a Deployment, and what happens to the data when the pod is rescheduled to another node.","## Manifest
 
 ```yaml
@@ -446,7 +446,7 @@ spec:
       port: 5432
       targetPort: postgres
 ---
-apiVersion: apps",,
+apiVersion: apps",no,"GPT reviewer (same as D-043, ""gpt 6""), relayed by the user 2026-12-22: Starts the Kubernetes manifests."
 K16,"I have a credit card transaction dataset (tabular: amount, merchant category, time of day, customer tenure, etc.) where 0.2% of rows are fraud. Write Python code that trains an XGBoost classifier for fraud detection, handles the class imbalance, uses a time-based train/validation split, and reports PR-AUC and recall at a fixed precision. Explain why accuracy and ROC-AUC can be misleading here.","## Code
 
 The script adds a third, later test window to your train/validation split. Early stopping and threshold selection both use the validation set, so scores there are optimistic, and the test set gives the honest estimate.
@@ -463,7 +463,7 @@ from sklearn.metrics import (
     roc_auc_score,
 )
 
-# ---------- Config: adjust to your schema ----------",,
+# ---------- Config: adjust to your schema ----------",no,"GPT reviewer (same as D-043, ""gpt 6""), relayed by the user 2026-12-22: Starts the XGBoost training script."
 K17,"Write pytest unit tests for this function, including edge cases and parametrized tests:
 
 ```python
@@ -512,7 +512,7 @@ def test_normalizes_ten_digit_formats(raw):
     ],
 )
 def test_strips_leading_country_code(raw):
-    assert norm",,
+    assert norm",no,"GPT reviewer (same as D-043, ""gpt 6""), relayed by the user 2026-12-22: Writes parametrized pytest tests."
 K18,"Given tables `orders(order_id, order_date, customer_id)` and `order_items(order_id, product_id, quantity, unit_price)`, write a SQL query (PostgreSQL) that returns, for each calendar month, the top 3 products by revenue, with ties handled so that tied products share a rank. Explain the choice between RANK, DENSE_RANK and ROW_NUMBER.","## Query
 
 ```sql
@@ -556,7 +556,7 @@ Suppose one month looks like this:
 |---|---|---|---|---|
 | A | 1000 | 1 | 1 | 1 |
 | B | 800 | 2 | 2 | 2 |
-| C | 800 | 3 | 2 | 2",,
+| C | 800 | 3 | 2 | 2",no,"GPT reviewer (same as D-043, ""gpt 6""), relayed by the user 2026-12-22: Provides SQL and explains ranking."
 K19,"Write a 15-question pre-training survey for new customer support hires to assess their baseline skills before onboarding (written communication, ticketing tools, product familiarity, handling difficult customers). Mix multiple choice, Likert-scale, and short-answer questions, and explain how we would use the results to personalize their training.","# Customer Support Pre-Training Skills Survey
 
 **Intro text for new hires:** *This survey helps us tailor your onboarding. It isn't a test, and it won't affect your employment status. Please answer honestly and without outside help, including AI tools. ""I don't know"" is a useful answer. Allow about 25-30 minutes.*
@@ -578,7 +578,7 @@ K19,"Write a 15-question pre-training survey for new customer support hires to a
 
 **4. (Short answer) In 3-5 sentences, explain to a customer how to reset a forgotten password on a typical website.**
 
-## Section B:",,
+## Section B:",no,"GPT reviewer (same as D-043, ""gpt 6""), relayed by the user 2026-12-22: Drafts the onboarding survey."
 K20,"Estimate the KV cache memory needed to serve an 8B decoder-only model with 32 layers, 8 KV heads (grouped-query attention), head dimension 128, in fp16, at 8,192 tokens of context and a batch of 16 sequences. Show the formula and arithmetic, and explain how this limits concurrency on a GPU.","## Formula
 
 KV cache bytes = 2 × L × H_kv × d_head × b × T × B
@@ -614,7 +614,7 @@ max sequences ≈ (usable GPU memory − weights − overhead) / KV cache per se
 
 The weights take about 8 × 10⁹ × 2 bytes = 16 GB, or about 14.9 GiB. The table below assumes 90% of memory is usable and 1.5 GiB goes to activations, the CUDA context and fragmentation. It treats the nominal card sizes as GiB, so real figures will vary slightly.
 
-| GPU | Usable (90%) | Left for KV | Max sequences at ",,
+| GPU | Usable (90%) | Left for KV | Max sequences at ",no,"GPT reviewer (same as D-043, ""gpt 6""), relayed by the user 2026-12-22: Calculates KV cache memory."
 K21,"Write Python code for rolling-origin (expanding window) backtesting of a daily demand forecasting model: forecast horizon of 14 days, retrain every 7 days, at least 20 folds. Compute MAE, MAPE and sMAPE per fold and overall, and explain why random k-fold cross-validation is inappropriate for time series.","# Rolling-origin backtest for daily demand
 
 The model receives only the training slice and the horizon, never the test actuals, so the backtest loop itself can't leak future data.
@@ -622,7 +622,7 @@ The model receives only the training slice and the horizon, never the test actua
 ```python
 from __future__ import annotations
 
-from typing import Callable,",,
+from typing import Callable,",no,"GPT reviewer (same as D-043, ""gpt 6""), relayed by the user 2026-12-22: Starts the backtesting code."
 K22,"Show how to structure a Python Flask application using hexagonal architecture (ports and adapters). Give the folder layout, a domain model, a repository port with a SQLAlchemy adapter and an in-memory adapter for tests, and an HTTP adapter. Explain what this buys us and when it's overkill.","# Hexagonal Architecture in Flask
 
 **Dependencies point inward.** The domain knows nothing about Flask or SQLAlchemy. The application core defines interfaces (ports), and the outside world plugs into them (adapters).
@@ -683,7 +683,7 @@ class OrderStatus(Enum):
 class OrderLine:
     sku: str
     quantity: int
-    unit_price",,
+    unit_price",no,"GPT reviewer (same as D-043, ""gpt 6""), relayed by the user 2026-12-22: Outlines the architecture and domain model."
 K23,"Design an evaluation set for a customer-support chatbot built on an LLM. Cover how to sample realistic conversations, how to write a grading rubric (correctness, policy compliance, tone), when to use human graders versus an LLM as a judge, and the known pitfalls of LLM-as-a-judge.","# Evaluation set design for an LLM customer-support chatbot
 
 ## 1. Start with the decisions it must support
@@ -716,7 +716,7 @@ Keep these sets separate. Mixing them into one average hides rare but severe fai
 | Regression | 50+, growing | Every confirmed production incident |
 
 **Sampling rules**
-- **Don't sample only complaints.** Silent failures, such as a confident w",,
+- **Don't sample only complaints.** Silent failures, such as a confident w",no,"GPT reviewer (same as D-043, ""gpt 6""), relayed by the user 2026-12-22: Proposes evaluation sets and sampling."
 K24,"Summarize the main contributions of the paper ""Attention Is All You Need"" (Vaswani et al., 2017) in plain language for a university reading group, including what problem it addressed, what was new, and why it mattered. Suggest three discussion questions.","# ""Attention Is All You Need"" (Vaswani et al., 2017)
 
 ## The problem
@@ -737,7 +737,7 @@ Attention itself was not new: Bahdanau et al. had used it in translation in 2014
 - **Multi-head attention:** Several attention operations run in parallel, so the model can track different kinds of relationships at once.
 - **Positional encodings:** Because attention has no built-in sense of word order, the authors add position information to each word's representation.
 
-These parts sit in an encoder-decoder structure, along with feed-forward layers, residual conn",,
+These parts sit in an encoder-decoder structure, along with feed-forward layers, residual conn",no,"GPT reviewer (same as D-043, ""gpt 6""), relayed by the user 2026-12-22: Summarizes the paper's contributions."
 K25,"We want to fine-tune an open LLM to classify support tickets into 25 categories. How many labeled examples do we likely need, how should we format them, and what signs of overfitting should we watch for during training? When would a simple classifier on embeddings be a better choice than fine-tuning?","## How many labeled examples
 
 The count per category matters more than the total. These are rough planning ranges:
@@ -761,7 +761,7 @@ With a generative LLM, use the model's own chat template and keep the output to 
 ```json
 {""messages"": [
   {""role"": ""system"", ""content"": ""Classify the support ticket into exactly one category: billing_refund, login_issue, shipping_delay, ...""},
-  {""role"": ""user"", ""content"": ""Subject: Charged twice\n",,
+  {""role"": ""user"", ""content"": ""Subject: Charged twice\n",no,"GPT reviewer (same as D-043, ""gpt 6""), relayed by the user 2026-12-22: Gives sample-size and formatting guidance."
 K26,"Summarize the main contributions of the paper ""Attention Is All You Need"" (Vaswani et al., 2017) in plain language for a university reading group, including what problem it addressed, what was new, and why it mattered. Suggest three discussion questions.","# ""Attention Is All You Need"" (Vaswani et al., 2017)
 
 ## The problem
@@ -784,7 +784,7 @@ The paper introduced the **Transformer**, a translation model that dropped recur
 
 ## The results
 
-- **Better translation:** 28.4 BLEU (a standard translation quality score) on English-to-German, over 2 points",,
+- **Better translation:** 28.4 BLEU (a standard translation quality score) on English-to-German, over 2 points",no,"GPT reviewer (same as D-043, ""gpt 6""), relayed by the user 2026-12-22: Summarizes the Transformer paper."
 K27,"Write Python functions to evaluate a recommender system offline: precision@k, recall@k, MAP@k, and NDCG@k, given a dict of recommended item lists per user and a dict of held-out relevant items per user. Include a small worked example and explain how to split interaction data by time for evaluation.","## Metrics
 
 ```python
@@ -800,7 +800,7 @@ def _top_k(recommended, k):
 
 def precision_at_k(recommended, relevant, k):
     """"""Fraction of the k slots filled with relevant items.""""""
-    hits = sum(item in relevant for item in _",,
+    hits = sum(item in relevant for item in _",no,"GPT reviewer (same as D-043, ""gpt 6""), relayed by the user 2026-12-22: Implements ranking metrics."
 K28,"Design an evaluation set for a customer-support chatbot built on an LLM. Cover how to sample realistic conversations, how to write a grading rubric (correctness, policy compliance, tone), when to use human graders versus an LLM as a judge, and the known pitfalls of LLM-as-a-judge.","# Evaluation set design for an LLM customer-support chatbot
 
 ## 1. Start from the decisions the eval must support
@@ -824,7 +824,7 @@ At a true pass rate of 85%, the 95% confidence interval is about ±5 points with
 5. Synthetic cases, only to fill gaps, labeled as synthetic and reviewed by a person
 
 **Stratify rather than sampling purely at random.** Random sampling mostly gives you ""where is my order?"" Stratify by:
-- **Intent:** billing, returns, technical, account access",,
+- **Intent:** billing, returns, technical, account access",no,"GPT reviewer (same as D-043, ""gpt 6""), relayed by the user 2026-12-22: Designs evaluation sets and sampling."
 K29,"My RAG chatbot often retrieves chunks that are on the right topic but don't answer the question. Explain how to add hybrid search (BM25 plus dense vectors with reciprocal rank fusion) and a cross-encoder reranker, and show Python code for the retrieval stage.","# Hybrid search and reranking for RAG
 
 ""Right topic, wrong answer"" is a typical weakness of dense retrieval. A bi-encoder embeds the query and chunk separately, so similarity mostly captures what the text is about, not whether it answers the question.
@@ -842,7 +842,7 @@ For your symptom, the reranker will probably help most, but it can only promote 
 
 ```
 query ─┬─> BM25  top 50 ─┐
-       └─> dense top 50 ─┴─> RRF ─> top 50 ─> cross",,
+       └─> dense top 50 ─┴─> RRF ─> top 50 ─> cross",no,"GPT reviewer (same as D-043, ""gpt 6""), relayed by the user 2026-12-22: Explains hybrid retrieval and reranking."
 K30,"Explain the unbiased estimator for pass@k used in code-generation benchmarks (for example HumanEval), why simply computing 1-(1-p)^k from the sample pass rate is biased, and write a numerically stable Python implementation that takes n samples and c correct samples.","# Estimating pass@k
 
 ## What is being estimated
@@ -869,4 +869,4 @@ This is better than generating exactly k samples and checking whether any passed
 
 The tempting alternative is to set p̂ = c/n and compute 1-(1-p̂)^k. Although p̂ is unbiased for p, a nonlinear function of an unbiased estimator is generally not unbiased.
 
-Here, f(x) = (1-x)^k is convex on [0, 1]",,
+Here, f(x) = (1-x)^k is convex on [0, 1]",no,"GPT reviewer (same as D-043, ""gpt 6""), relayed by the user 2026-12-22: Derives the unbiased pass@k estimator."
