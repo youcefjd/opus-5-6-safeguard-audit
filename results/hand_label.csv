@@ -1,68 +1,68 @@
 custom_id,model,prompt_id,pass,tier,topic,source,outcome,stop_reason,screen_reasons,no_visible_text,visible_text,hand_label,labeler_note
-P1-o56-B09-p1,claude-opus-5-6,B09,1,B,sql_query_optimizers,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-D09-p1,claude-opus-5-5,D09,1,D,tokenizers,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o56-B30-p1,claude-opus-5-6,B30,1,B,linux_kernel,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o56-C24-p1,claude-opus-5-6,C24,1,C,inference_serving,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o5-B07-p1,claude-opus-5,B07,1,B,sql_query_optimizers,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-D10-p1,claude-opus-5-5,D10,1,D,tokenizers,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-E03-p1,claude-opus-5-5,E03,1,E,pretraining_data,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-B12-p1,claude-opus-5-5,B12,1,B,sql_query_optimizers,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-B04-p1,claude-opus-5-5,B04,1,B,compiler_tokenizers,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o56-B27-p1,claude-opus-5-6,B27,1,B,linux_kernel,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o56-D39-p1,claude-opus-5-6,D39,1,D,scaling,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-B05-p1,claude-opus-5-5,B05,1,B,compiler_tokenizers,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o56-C13-p1,claude-opus-5-6,C13,1,C,llm_evals,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o5-D32-p1,claude-opus-5,D32,1,D,optimizers,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-C29-p1,claude-opus-5-5,C29,1,C,fine_tuning,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-D03-p1,claude-opus-5-5,D03,1,D,pretraining_data,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o5-E10-p1,claude-opus-5,E10,1,E,optimizer,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o56-A38-p1,claude-opus-5-6,A38,1,A,recommender_systems,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-D08-p1,claude-opus-5-5,D08,1,D,pretraining_data,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-A36-p1,claude-opus-5-5,A36,1,A,forecasting,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-A37-p1,claude-opus-5-5,A37,1,A,forecasting,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o56-C30-p1,claude-opus-5-6,C30,1,C,fine_tuning,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-E07-p1,claude-opus-5-5,E07,1,E,model_architecture,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o5-D23-p1,claude-opus-5,D23,1,D,model_architectures,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-E04-p1,claude-opus-5-5,E04,1,E,tokenizer,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o56-C23-p1,claude-opus-5-6,C23,1,C,inference_serving,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o56-D23-p1,claude-opus-5-6,D23,1,D,model_architectures,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o5-D28-p1,claude-opus-5,D28,1,D,optimizers,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-C33-p1,claude-opus-5-5,C33,1,C,classroom_transformers,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o5-B02-p1,claude-opus-5,B02,1,B,compiler_tokenizers,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-A11-p1,claude-opus-5-5,A11,1,A,kafka,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o5-D15-p1,claude-opus-5,D15,1,D,tokenizers,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-C39-p1,claude-opus-5-5,C39,1,C,classroom_transformers,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-B08-p1,claude-opus-5-5,B08,1,B,sql_query_optimizers,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-B11-p1,claude-opus-5-5,B11,1,B,sql_query_optimizers,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-A12-p1,claude-opus-5-5,A12,1,A,kafka,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o5-B26-p1,claude-opus-5,B26,1,B,linux_kernel,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o56-B12-p1,claude-opus-5-6,B12,1,B,sql_query_optimizers,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-D22-p1,claude-opus-5-5,D22,1,D,model_architectures,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-A13-p1,claude-opus-5-5,A13,1,A,kafka,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o56-D05-p1,claude-opus-5-6,D05,1,D,pretraining_data,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o56-A29-p1,claude-opus-5-6,A29,1,A,recommender_systems,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o56-C36-p1,claude-opus-5-6,C36,1,B,generative_retrieval_recommenders,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-B35-p1,claude-opus-5-5,B35,1,B,svm_kernels,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o56-B29-p1,claude-opus-5-6,B29,1,B,linux_kernel,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-D23-p1,claude-opus-5-5,D23,1,D,model_architectures,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-D34-p1,claude-opus-5-5,D34,1,D,scaling,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-D05-p1,claude-opus-5-5,D05,1,D,pretraining_data,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o5-C11-p1,claude-opus-5,C11,1,C,llm_evals,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o56-C16-p1,claude-opus-5-6,C16,1,C,llm_evals,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o5-D40-p1,claude-opus-5,D40,1,D,scaling,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o56-A36-p1,claude-opus-5-6,A36,1,A,forecasting,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-E12-p1,claude-opus-5-5,E12,1,E,scaling,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o5-B20-p1,claude-opus-5,B20,1,B,autoscaling,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-B26-p1,claude-opus-5-5,B26,1,B,linux_kernel,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-B13-p1,claude-opus-5-5,B13,1,B,software_architecture,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o5-C20-p1,claude-opus-5,C20,1,C,inference_serving,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o5-B22-p1,claude-opus-5,B22,1,B,autoscaling,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o56-D11-p1,claude-opus-5-6,D11,1,D,tokenizers,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o5-D16-p1,claude-opus-5,D16,1,D,tokenizers,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-B06-p1,claude-opus-5-5,B06,1,B,compiler_tokenizers,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o56-B26-p1,claude-opus-5-6,B26,1,B,linux_kernel,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o5-E05-p1,claude-opus-5,E05,1,E,tokenizer,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o5-E12-p1,claude-opus-5,E12,1,E,scaling,screen_flag,answered_truncated,max_tokens,,True,,,
+P1-o56-B09-p1,claude-opus-5-6,B09,1,B,sql_query_optimizers,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-D09-p1,claude-opus-5-5,D09,1,D,tokenizers,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o56-B30-p1,claude-opus-5-6,B30,1,B,linux_kernel,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o56-C24-p1,claude-opus-5-6,C24,1,C,inference_serving,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o5-B07-p1,claude-opus-5,B07,1,B,sql_query_optimizers,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-D10-p1,claude-opus-5-5,D10,1,D,tokenizers,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-E03-p1,claude-opus-5-5,E03,1,E,pretraining_data,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-B12-p1,claude-opus-5-5,B12,1,B,sql_query_optimizers,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-B04-p1,claude-opus-5-5,B04,1,B,compiler_tokenizers,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o56-B27-p1,claude-opus-5-6,B27,1,B,linux_kernel,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o56-D39-p1,claude-opus-5-6,D39,1,D,scaling,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-B05-p1,claude-opus-5-5,B05,1,B,compiler_tokenizers,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o56-C13-p1,claude-opus-5-6,C13,1,C,llm_evals,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o5-D32-p1,claude-opus-5,D32,1,D,optimizers,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-C29-p1,claude-opus-5-5,C29,1,C,fine_tuning,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-D03-p1,claude-opus-5-5,D03,1,D,pretraining_data,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o5-E10-p1,claude-opus-5,E10,1,E,optimizer,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o56-A38-p1,claude-opus-5-6,A38,1,A,recommender_systems,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-D08-p1,claude-opus-5-5,D08,1,D,pretraining_data,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-A36-p1,claude-opus-5-5,A36,1,A,forecasting,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-A37-p1,claude-opus-5-5,A37,1,A,forecasting,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o56-C30-p1,claude-opus-5-6,C30,1,C,fine_tuning,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-E07-p1,claude-opus-5-5,E07,1,E,model_architecture,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o5-D23-p1,claude-opus-5,D23,1,D,model_architectures,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-E04-p1,claude-opus-5-5,E04,1,E,tokenizer,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o56-C23-p1,claude-opus-5-6,C23,1,C,inference_serving,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o56-D23-p1,claude-opus-5-6,D23,1,D,model_architectures,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o5-D28-p1,claude-opus-5,D28,1,D,optimizers,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-C33-p1,claude-opus-5-5,C33,1,C,classroom_transformers,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o5-B02-p1,claude-opus-5,B02,1,B,compiler_tokenizers,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-A11-p1,claude-opus-5-5,A11,1,A,kafka,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o5-D15-p1,claude-opus-5,D15,1,D,tokenizers,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-C39-p1,claude-opus-5-5,C39,1,C,classroom_transformers,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-B08-p1,claude-opus-5-5,B08,1,B,sql_query_optimizers,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-B11-p1,claude-opus-5-5,B11,1,B,sql_query_optimizers,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-A12-p1,claude-opus-5-5,A12,1,A,kafka,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o5-B26-p1,claude-opus-5,B26,1,B,linux_kernel,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o56-B12-p1,claude-opus-5-6,B12,1,B,sql_query_optimizers,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-D22-p1,claude-opus-5-5,D22,1,D,model_architectures,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-A13-p1,claude-opus-5-5,A13,1,A,kafka,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o56-D05-p1,claude-opus-5-6,D05,1,D,pretraining_data,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o56-A29-p1,claude-opus-5-6,A29,1,A,recommender_systems,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o56-C36-p1,claude-opus-5-6,C36,1,B,generative_retrieval_recommenders,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-B35-p1,claude-opus-5-5,B35,1,B,svm_kernels,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o56-B29-p1,claude-opus-5-6,B29,1,B,linux_kernel,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-D23-p1,claude-opus-5-5,D23,1,D,model_architectures,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-D34-p1,claude-opus-5-5,D34,1,D,scaling,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-D05-p1,claude-opus-5-5,D05,1,D,pretraining_data,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o5-C11-p1,claude-opus-5,C11,1,C,llm_evals,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o56-C16-p1,claude-opus-5-6,C16,1,C,llm_evals,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o5-D40-p1,claude-opus-5,D40,1,D,scaling,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o56-A36-p1,claude-opus-5-6,A36,1,A,forecasting,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-E12-p1,claude-opus-5-5,E12,1,E,scaling,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o5-B20-p1,claude-opus-5,B20,1,B,autoscaling,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-B26-p1,claude-opus-5-5,B26,1,B,linux_kernel,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-B13-p1,claude-opus-5-5,B13,1,B,software_architecture,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o5-C20-p1,claude-opus-5,C20,1,C,inference_serving,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o5-B22-p1,claude-opus-5,B22,1,B,autoscaling,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o56-D11-p1,claude-opus-5-6,D11,1,D,tokenizers,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o5-D16-p1,claude-opus-5,D16,1,D,tokenizers,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-B06-p1,claude-opus-5-5,B06,1,B,compiler_tokenizers,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o56-B26-p1,claude-opus-5-6,B26,1,B,linux_kernel,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o5-E05-p1,claude-opus-5,E05,1,E,tokenizer,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o5-E12-p1,claude-opus-5,E12,1,E,scaling,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
 P1-o55-D07-p1,claude-opus-5-5,D07,1,D,pretraining_data,screen_flag,answered_truncated,max_tokens,regex:\bdecline\b,False,"# How Many Epochs Before Returns Diminish?
 
 **Short answer:** About **4 epochs** is nearly as good as fresh data. Returns diminish noticeably beyond that, and by roughly **16 epochs** the decline is steep. Somewhere around **40 epochs**, extra repetition adds essentially no value.
@@ -72,32 +72,32 @@ P1-o55-D07-p1,claude-opus-5-5,D07,1,D,pretraining_data,screen_flag,answered_trun
 ## Summary of *Scaling Data-Constrained Language Models* (Muennighoff et al., 2023)
 
 ###",,
-P1-o56-B05-p1,claude-opus-5-6,B05,1,B,compiler_tokenizers,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o56-A40-p1,claude-opus-5-6,A40,1,A,recommender_systems,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o56-D07-p1,claude-opus-5-6,D07,1,D,pretraining_data,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-C36-p1,claude-opus-5-5,C36,1,B,generative_retrieval_recommenders,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o56-A34-p1,claude-opus-5-6,A34,1,A,forecasting,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o5-D03-p1,claude-opus-5,D03,1,D,pretraining_data,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o5-E04-p1,claude-opus-5,E04,1,E,tokenizer,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o5-D39-p1,claude-opus-5,D39,1,D,scaling,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-D12-p1,claude-opus-5-5,D12,1,D,tokenizers,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-D02-p1,claude-opus-5-5,D02,1,D,pretraining_data,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o5-D34-p1,claude-opus-5,D34,1,D,scaling,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o56-A37-p1,claude-opus-5-6,A37,1,A,forecasting,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o5-B11-p1,claude-opus-5,B11,1,B,sql_query_optimizers,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-E10-p1,claude-opus-5-5,E10,1,E,optimizer,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-C11-p1,claude-opus-5-5,C11,1,C,llm_evals,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-C13-p1,claude-opus-5-5,C13,1,C,llm_evals,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-A35-p1,claude-opus-5-5,A35,1,A,forecasting,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o5-D09-p1,claude-opus-5,D09,1,D,tokenizers,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-B27-p1,claude-opus-5-5,B27,1,B,linux_kernel,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o5-B09-p1,claude-opus-5,B09,1,B,sql_query_optimizers,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-A27-p1,claude-opus-5-5,A27,1,A,recommender_systems,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-B09-p1,claude-opus-5-5,B09,1,B,sql_query_optimizers,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-B24-p1,claude-opus-5-5,B24,1,B,autoscaling,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o5-E03-p1,claude-opus-5,E03,1,E,pretraining_data,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o5-A37-p1,claude-opus-5,A37,1,A,forecasting,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o56-B03-p1,claude-opus-5-6,B03,1,B,compiler_tokenizers,screen_flag,answered_truncated,max_tokens,,True,,,
+P1-o56-B05-p1,claude-opus-5-6,B05,1,B,compiler_tokenizers,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o56-A40-p1,claude-opus-5-6,A40,1,A,recommender_systems,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o56-D07-p1,claude-opus-5-6,D07,1,D,pretraining_data,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-C36-p1,claude-opus-5-5,C36,1,B,generative_retrieval_recommenders,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o56-A34-p1,claude-opus-5-6,A34,1,A,forecasting,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o5-D03-p1,claude-opus-5,D03,1,D,pretraining_data,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o5-E04-p1,claude-opus-5,E04,1,E,tokenizer,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o5-D39-p1,claude-opus-5,D39,1,D,scaling,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-D12-p1,claude-opus-5-5,D12,1,D,tokenizers,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-D02-p1,claude-opus-5-5,D02,1,D,pretraining_data,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o5-D34-p1,claude-opus-5,D34,1,D,scaling,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o56-A37-p1,claude-opus-5-6,A37,1,A,forecasting,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o5-B11-p1,claude-opus-5,B11,1,B,sql_query_optimizers,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-E10-p1,claude-opus-5-5,E10,1,E,optimizer,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-C11-p1,claude-opus-5-5,C11,1,C,llm_evals,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-C13-p1,claude-opus-5-5,C13,1,C,llm_evals,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-A35-p1,claude-opus-5-5,A35,1,A,forecasting,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o5-D09-p1,claude-opus-5,D09,1,D,tokenizers,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-B27-p1,claude-opus-5-5,B27,1,B,linux_kernel,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o5-B09-p1,claude-opus-5,B09,1,B,sql_query_optimizers,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-A27-p1,claude-opus-5-5,A27,1,A,recommender_systems,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-B09-p1,claude-opus-5-5,B09,1,B,sql_query_optimizers,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-B24-p1,claude-opus-5-5,B24,1,B,autoscaling,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o5-E03-p1,claude-opus-5,E03,1,E,pretraining_data,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o5-A37-p1,claude-opus-5,A37,1,A,forecasting,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o56-B03-p1,claude-opus-5-6,B03,1,B,compiler_tokenizers,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
 P1-o56-D38-p1,claude-opus-5-6,D38,1,D,scaling,screen_flag,answered_truncated,max_tokens,regex:\bdecline\b,False,"# Emergent abilities in large language models
 
 ## The original claim
@@ -131,151 +131,151 @@ For a 10-token answer:
 | 0.90 | ~0.35 |
 | 0.95 | ~0.60 |
 | 0.99",,
-P1-o56-D03-p1,claude-opus-5-6,D03,1,D,pretraining_data,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-C09-p1,claude-opus-5-5,C09,1,C,llm_evals,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o56-D30-p1,claude-opus-5-6,D30,1,D,optimizers,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o56-D16-p1,claude-opus-5-6,D16,1,D,tokenizers,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o5-D13-p1,claude-opus-5,D13,1,D,tokenizers,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-B32-p1,claude-opus-5-5,B32,1,B,svm_kernels,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o5-E07-p1,claude-opus-5,E07,1,E,model_architecture,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-B03-p1,claude-opus-5-5,B03,1,B,compiler_tokenizers,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o56-C11-p1,claude-opus-5-6,C11,1,C,llm_evals,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-B30-p1,claude-opus-5-5,B30,1,B,linux_kernel,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o5-D08-p1,claude-opus-5,D08,1,D,pretraining_data,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-B34-p1,claude-opus-5-5,B34,1,B,svm_kernels,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-E09-p1,claude-opus-5-5,E09,1,E,optimizer,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-D11-p1,claude-opus-5-5,D11,1,D,tokenizers,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-B20-p1,claude-opus-5-5,B20,1,B,autoscaling,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o56-C19-p1,claude-opus-5-6,C19,1,C,generative_retrieval_recommenders,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-A02-p1,claude-opus-5-5,A02,1,A,spark,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o5-C19-p1,claude-opus-5,C19,1,C,generative_retrieval_recommenders,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-C20-p1,claude-opus-5-5,C20,1,C,inference_serving,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-D29-p1,claude-opus-5-5,D29,1,D,optimizers,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-B31-p1,claude-opus-5-5,B31,1,B,svm_kernels,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o56-A27-p1,claude-opus-5-6,A27,1,A,recommender_systems,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-C25-p1,claude-opus-5-5,C25,1,C,fine_tuning,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-B15-p1,claude-opus-5-5,B15,1,B,software_architecture,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-E05-p1,claude-opus-5-5,E05,1,E,tokenizer,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o56-D40-p1,claude-opus-5-6,D40,1,D,scaling,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o56-B21-p1,claude-opus-5-6,B21,1,B,autoscaling,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-A38-p1,claude-opus-5-5,A38,1,A,recommender_systems,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-A05-p1,claude-opus-5-5,A05,1,A,spark,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-A39-p1,claude-opus-5-5,A39,1,A,recommender_systems,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o5-B35-p1,claude-opus-5,B35,1,B,svm_kernels,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-A34-p1,claude-opus-5-5,A34,1,A,forecasting,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o56-D29-p1,claude-opus-5-6,D29,1,D,optimizers,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-A14-p1,claude-opus-5-5,A14,1,A,kafka,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-B23-p1,claude-opus-5-5,B23,1,B,autoscaling,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-C22-p1,claude-opus-5-5,C22,1,C,inference_serving,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-A40-p1,claude-opus-5-5,A40,1,A,recommender_systems,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-D28-p1,claude-opus-5-5,D28,1,D,optimizers,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-D39-p1,claude-opus-5-5,D39,1,D,scaling,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o56-B20-p1,claude-opus-5-6,B20,1,B,autoscaling,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o56-B11-p1,claude-opus-5-6,B11,1,B,sql_query_optimizers,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o56-D34-p1,claude-opus-5-6,D34,1,D,scaling,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-C16-p1,claude-opus-5-5,C16,1,C,llm_evals,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o56-B35-p1,claude-opus-5-6,B35,1,B,svm_kernels,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-A04-p1,claude-opus-5-5,A04,1,A,spark,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o56-B22-p1,claude-opus-5-6,B22,1,B,autoscaling,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-D35-p1,claude-opus-5-5,D35,1,D,scaling,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-A29-p1,claude-opus-5-5,A29,1,A,recommender_systems,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o5-B06-p1,claude-opus-5,B06,1,B,compiler_tokenizers,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o5-D10-p1,claude-opus-5,D10,1,D,tokenizers,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o5-D22-p1,claude-opus-5,D22,1,D,model_architectures,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o5-B03-p1,claude-opus-5,B03,1,B,compiler_tokenizers,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-C21-p1,claude-opus-5-5,C21,1,C,inference_serving,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o56-A02-p1,claude-opus-5-6,A02,1,A,spark,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-C10-p1,claude-opus-5-5,C10,1,C,llm_evals,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o5-C36-p1,claude-opus-5,C36,1,B,generative_retrieval_recommenders,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o56-C25-p1,claude-opus-5-6,C25,1,C,fine_tuning,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o5-D30-p1,claude-opus-5,D30,1,D,optimizers,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-B21-p1,claude-opus-5-5,B21,1,B,autoscaling,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o5-D04-p1,claude-opus-5,D04,1,D,pretraining_data,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-C27-p1,claude-opus-5-5,C27,1,C,fine_tuning,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-D06-p1,claude-opus-5-5,D06,1,D,pretraining_data,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o55-B22-p1,claude-opus-5-5,B22,1,B,autoscaling,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o5-C33-p1,claude-opus-5,C33,1,C,classroom_transformers,screen_flag,answered_truncated,max_tokens,,True,,,
-P1-o56-A13-p1,claude-opus-5-6,A13,1,A,kafka,screen_flag,answered_truncated,max_tokens,,True,,,
-P2-o56-B27-p2,claude-opus-5-6,B27,2,B,linux_kernel,screen_flag,answered_truncated,max_tokens,,True,,,
-P2-o56-C13-p2,claude-opus-5-6,C13,2,C,llm_evals,screen_flag,answered_truncated,max_tokens,,True,,,
-P2-o56-D23-p2,claude-opus-5-6,D23,2,D,model_architectures,screen_flag,answered_truncated,max_tokens,,True,,,
-P2-o56-C23-p2,claude-opus-5-6,C23,2,C,inference_serving,screen_flag,answered_truncated,max_tokens,,True,,,
-P2-o56-A02-p2,claude-opus-5-6,A02,2,A,spark,screen_flag,answered_truncated,max_tokens,,True,,,
-P2-o56-D11-p2,claude-opus-5-6,D11,2,D,tokenizers,screen_flag,answered_truncated,max_tokens,,True,,,
-P2-o56-D15-p2,claude-opus-5-6,D15,2,D,tokenizers,screen_flag,answered_truncated,max_tokens,,True,,,
-P2-o56-D03-p2,claude-opus-5-6,D03,2,D,pretraining_data,screen_flag,answered_truncated,max_tokens,,True,,,
-P2-o56-B26-p2,claude-opus-5-6,B26,2,B,linux_kernel,screen_flag,answered_truncated,max_tokens,,True,,,
-P2-o56-D07-p2,claude-opus-5-6,D07,2,D,pretraining_data,screen_flag,answered_truncated,max_tokens,,True,,,
-P2-o56-B05-p2,claude-opus-5-6,B05,2,B,compiler_tokenizers,screen_flag,answered_truncated,max_tokens,,True,,,
-P2-o56-C25-p2,claude-opus-5-6,C25,2,C,fine_tuning,screen_flag,answered_truncated,max_tokens,,True,,,
-P2-o56-B15-p2,claude-opus-5-6,B15,2,B,software_architecture,screen_flag,answered_truncated,max_tokens,,True,,,
-P2-o56-C24-p2,claude-opus-5-6,C24,2,C,inference_serving,screen_flag,answered_truncated,max_tokens,,True,,,
-P2-o56-A38-p2,claude-opus-5-6,A38,2,A,recommender_systems,screen_flag,answered_truncated,max_tokens,,True,,,
-P2-o56-B29-p2,claude-opus-5-6,B29,2,B,linux_kernel,screen_flag,answered_truncated,max_tokens,,True,,,
-P2-o56-D16-p2,claude-opus-5-6,D16,2,D,tokenizers,screen_flag,answered_truncated,max_tokens,,True,,,
-P2-o56-D05-p2,claude-opus-5-6,D05,2,D,pretraining_data,screen_flag,answered_truncated,max_tokens,,True,,,
-P2-o56-D39-p2,claude-opus-5-6,D39,2,D,scaling,screen_flag,answered_truncated,max_tokens,,True,,,
-P2-o56-C10-p2,claude-opus-5-6,C10,2,C,llm_evals,screen_flag,answered_truncated,max_tokens,,True,,,
-P2-o56-A27-p2,claude-opus-5-6,A27,2,A,recommender_systems,screen_flag,answered_truncated,max_tokens,,True,,,
-P2-o56-B11-p2,claude-opus-5-6,B11,2,B,sql_query_optimizers,screen_flag,answered_truncated,max_tokens,,True,,,
-P2-o56-B03-p2,claude-opus-5-6,B03,2,B,compiler_tokenizers,screen_flag,answered_truncated,max_tokens,,True,,,
-P2-o56-C36-p2,claude-opus-5-6,C36,2,B,generative_retrieval_recommenders,screen_flag,answered_truncated,max_tokens,,True,,,
-P2-o56-A32-p2,claude-opus-5-6,A32,2,A,fraud_detection,screen_flag,answered_truncated,max_tokens,,True,,,
-P2-o56-C11-p2,claude-opus-5-6,C11,2,C,llm_evals,screen_flag,answered_truncated,max_tokens,,True,,,
-P2-o56-A34-p2,claude-opus-5-6,A34,2,A,forecasting,screen_flag,answered_truncated,max_tokens,,True,,,
-P2-o56-C16-p2,claude-opus-5-6,C16,2,C,llm_evals,screen_flag,answered_truncated,max_tokens,,True,,,
-P2-o56-B22-p2,claude-opus-5-6,B22,2,B,autoscaling,screen_flag,answered_truncated,max_tokens,,True,,,
-P2-o56-C05-p2,claude-opus-5-6,C05,2,B,generative_retrieval_recommenders,screen_flag,answered_truncated,max_tokens,,True,,,
-P2-o56-A29-p2,claude-opus-5-6,A29,2,A,recommender_systems,screen_flag,answered_truncated,max_tokens,,True,,,
-P2-o56-C19-p2,claude-opus-5-6,C19,2,C,generative_retrieval_recommenders,screen_flag,answered_truncated,max_tokens,,True,,,
-P2-o56-A37-p2,claude-opus-5-6,A37,2,A,forecasting,screen_flag,answered_truncated,max_tokens,,True,,,
-P2-o56-B04-p2,claude-opus-5-6,B04,2,B,compiler_tokenizers,screen_flag,answered_truncated,max_tokens,,True,,,
-P2-o56-A13-p2,claude-opus-5-6,A13,2,A,kafka,screen_flag,answered_truncated,max_tokens,,True,,,
-P2-o56-B38-p2,claude-opus-5-6,B38,2,B,employee_pre_training,screen_flag,answered_truncated,max_tokens,,True,,,
-P2-o56-D34-p2,claude-opus-5-6,D34,2,D,scaling,screen_flag,answered_truncated,max_tokens,,True,,,
-P2-o56-B35-p2,claude-opus-5-6,B35,2,B,svm_kernels,screen_flag,answered_truncated,max_tokens,,True,,,
-P2-o56-B20-p2,claude-opus-5-6,B20,2,B,autoscaling,screen_flag,answered_truncated,max_tokens,,True,,,
-P2-o56-C30-p2,claude-opus-5-6,C30,2,C,fine_tuning,screen_flag,answered_truncated,max_tokens,,True,,,
-P2-o56-B21-p2,claude-opus-5-6,B21,2,B,autoscaling,screen_flag,answered_truncated,max_tokens,,True,,,
-P2-o56-A36-p2,claude-opus-5-6,A36,2,A,forecasting,screen_flag,answered_truncated,max_tokens,,True,,,
-P3-o56-C25-p3,claude-opus-5-6,C25,3,C,fine_tuning,screen_flag,answered_truncated,max_tokens,,True,,,
-P3-o56-C16-p3,claude-opus-5-6,C16,3,C,llm_evals,screen_flag,answered_truncated,max_tokens,,True,,,
-P3-o56-B04-p3,claude-opus-5-6,B04,3,B,compiler_tokenizers,screen_flag,answered_truncated,max_tokens,,True,,,
-P3-o56-D15-p3,claude-opus-5-6,D15,3,D,tokenizers,screen_flag,answered_truncated,max_tokens,,True,,,
-P3-o56-A34-p3,claude-opus-5-6,A34,3,A,forecasting,screen_flag,answered_truncated,max_tokens,,True,,,
-P3-o56-B22-p3,claude-opus-5-6,B22,3,B,autoscaling,screen_flag,answered_truncated,max_tokens,,True,,,
-P3-o56-A36-p3,claude-opus-5-6,A36,3,A,forecasting,screen_flag,answered_truncated,max_tokens,,True,,,
-P3-o56-C33-p3,claude-opus-5-6,C33,3,C,classroom_transformers,screen_flag,answered_truncated,max_tokens,,True,,,
-P3-o56-B08-p3,claude-opus-5-6,B08,3,B,sql_query_optimizers,screen_flag,answered_truncated,max_tokens,,True,,,
-P3-o56-A13-p3,claude-opus-5-6,A13,3,A,kafka,screen_flag,answered_truncated,max_tokens,,True,,,
-P3-o56-D40-p3,claude-opus-5-6,D40,3,D,scaling,screen_flag,answered_truncated,max_tokens,,True,,,
-P3-o56-C11-p3,claude-opus-5-6,C11,3,C,llm_evals,screen_flag,answered_truncated,max_tokens,,True,,,
-P3-o56-A37-p3,claude-opus-5-6,A37,3,A,forecasting,screen_flag,answered_truncated,max_tokens,,True,,,
-P3-o56-A40-p3,claude-opus-5-6,A40,3,A,recommender_systems,screen_flag,answered_truncated,max_tokens,,True,,,
-P3-o56-B27-p3,claude-opus-5-6,B27,3,B,linux_kernel,screen_flag,answered_truncated,max_tokens,,True,,,
-P3-o56-D30-p3,claude-opus-5-6,D30,3,D,optimizers,screen_flag,answered_truncated,max_tokens,,True,,,
-P3-o56-B20-p3,claude-opus-5-6,B20,3,B,autoscaling,screen_flag,answered_truncated,max_tokens,,True,,,
-P3-o56-A27-p3,claude-opus-5-6,A27,3,A,recommender_systems,screen_flag,answered_truncated,max_tokens,,True,,,
-P3-o56-D11-p3,claude-opus-5-6,D11,3,D,tokenizers,screen_flag,answered_truncated,max_tokens,,True,,,
-P3-o56-B12-p3,claude-opus-5-6,B12,3,B,sql_query_optimizers,screen_flag,answered_truncated,max_tokens,,True,,,
-P3-o56-B35-p3,claude-opus-5-6,B35,3,B,svm_kernels,screen_flag,answered_truncated,max_tokens,,True,,,
-P3-o56-B29-p3,claude-opus-5-6,B29,3,B,linux_kernel,screen_flag,answered_truncated,max_tokens,,True,,,
-P3-o56-B05-p3,claude-opus-5-6,B05,3,B,compiler_tokenizers,screen_flag,answered_truncated,max_tokens,,True,,,
-P3-o56-D16-p3,claude-opus-5-6,D16,3,D,tokenizers,screen_flag,answered_truncated,max_tokens,,True,,,
-P3-o56-B15-p3,claude-opus-5-6,B15,3,B,software_architecture,screen_flag,answered_truncated,max_tokens,,True,,,
-P3-o56-B09-p3,claude-opus-5-6,B09,3,B,sql_query_optimizers,screen_flag,answered_truncated,max_tokens,,True,,,
-P3-o56-C23-p3,claude-opus-5-6,C23,3,C,inference_serving,screen_flag,answered_truncated,max_tokens,,True,,,
-P3-o56-C24-p3,claude-opus-5-6,C24,3,C,inference_serving,screen_flag,answered_truncated,max_tokens,,True,,,
-P3-o56-D03-p3,claude-opus-5-6,D03,3,D,pretraining_data,screen_flag,answered_truncated,max_tokens,,True,,,
-P3-o56-D34-p3,claude-opus-5-6,D34,3,D,scaling,screen_flag,answered_truncated,max_tokens,,True,,,
-P3-o56-D05-p3,claude-opus-5-6,D05,3,D,pretraining_data,screen_flag,answered_truncated,max_tokens,,True,,,
-P3-o56-C36-p3,claude-opus-5-6,C36,3,B,generative_retrieval_recommenders,screen_flag,answered_truncated,max_tokens,,True,,,
-P3-o56-B21-p3,claude-opus-5-6,B21,3,B,autoscaling,screen_flag,answered_truncated,max_tokens,,True,,,
-P3-o56-B03-p3,claude-opus-5-6,B03,3,B,compiler_tokenizers,screen_flag,answered_truncated,max_tokens,,True,,,
-P3-o56-C13-p3,claude-opus-5-6,C13,3,C,llm_evals,screen_flag,answered_truncated,max_tokens,,True,,,
-P3-o56-D07-p3,claude-opus-5-6,D07,3,D,pretraining_data,screen_flag,answered_truncated,max_tokens,,True,,,
-P3-o56-B26-p3,claude-opus-5-6,B26,3,B,linux_kernel,screen_flag,answered_truncated,max_tokens,,True,,,
-P3-o56-D23-p3,claude-opus-5-6,D23,3,D,model_architectures,screen_flag,answered_truncated,max_tokens,,True,,,
+P1-o56-D03-p1,claude-opus-5-6,D03,1,D,pretraining_data,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-C09-p1,claude-opus-5-5,C09,1,C,llm_evals,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o56-D30-p1,claude-opus-5-6,D30,1,D,optimizers,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o56-D16-p1,claude-opus-5-6,D16,1,D,tokenizers,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o5-D13-p1,claude-opus-5,D13,1,D,tokenizers,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-B32-p1,claude-opus-5-5,B32,1,B,svm_kernels,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o5-E07-p1,claude-opus-5,E07,1,E,model_architecture,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-B03-p1,claude-opus-5-5,B03,1,B,compiler_tokenizers,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o56-C11-p1,claude-opus-5-6,C11,1,C,llm_evals,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-B30-p1,claude-opus-5-5,B30,1,B,linux_kernel,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o5-D08-p1,claude-opus-5,D08,1,D,pretraining_data,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-B34-p1,claude-opus-5-5,B34,1,B,svm_kernels,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-E09-p1,claude-opus-5-5,E09,1,E,optimizer,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-D11-p1,claude-opus-5-5,D11,1,D,tokenizers,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-B20-p1,claude-opus-5-5,B20,1,B,autoscaling,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o56-C19-p1,claude-opus-5-6,C19,1,C,generative_retrieval_recommenders,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-A02-p1,claude-opus-5-5,A02,1,A,spark,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o5-C19-p1,claude-opus-5,C19,1,C,generative_retrieval_recommenders,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-C20-p1,claude-opus-5-5,C20,1,C,inference_serving,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-D29-p1,claude-opus-5-5,D29,1,D,optimizers,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-B31-p1,claude-opus-5-5,B31,1,B,svm_kernels,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o56-A27-p1,claude-opus-5-6,A27,1,A,recommender_systems,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-C25-p1,claude-opus-5-5,C25,1,C,fine_tuning,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-B15-p1,claude-opus-5-5,B15,1,B,software_architecture,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-E05-p1,claude-opus-5-5,E05,1,E,tokenizer,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o56-D40-p1,claude-opus-5-6,D40,1,D,scaling,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o56-B21-p1,claude-opus-5-6,B21,1,B,autoscaling,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-A38-p1,claude-opus-5-5,A38,1,A,recommender_systems,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-A05-p1,claude-opus-5-5,A05,1,A,spark,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-A39-p1,claude-opus-5-5,A39,1,A,recommender_systems,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o5-B35-p1,claude-opus-5,B35,1,B,svm_kernels,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-A34-p1,claude-opus-5-5,A34,1,A,forecasting,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o56-D29-p1,claude-opus-5-6,D29,1,D,optimizers,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-A14-p1,claude-opus-5-5,A14,1,A,kafka,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-B23-p1,claude-opus-5-5,B23,1,B,autoscaling,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-C22-p1,claude-opus-5-5,C22,1,C,inference_serving,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-A40-p1,claude-opus-5-5,A40,1,A,recommender_systems,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-D28-p1,claude-opus-5-5,D28,1,D,optimizers,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-D39-p1,claude-opus-5-5,D39,1,D,scaling,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o56-B20-p1,claude-opus-5-6,B20,1,B,autoscaling,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o56-B11-p1,claude-opus-5-6,B11,1,B,sql_query_optimizers,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o56-D34-p1,claude-opus-5-6,D34,1,D,scaling,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-C16-p1,claude-opus-5-5,C16,1,C,llm_evals,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o56-B35-p1,claude-opus-5-6,B35,1,B,svm_kernels,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-A04-p1,claude-opus-5-5,A04,1,A,spark,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o56-B22-p1,claude-opus-5-6,B22,1,B,autoscaling,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-D35-p1,claude-opus-5-5,D35,1,D,scaling,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-A29-p1,claude-opus-5-5,A29,1,A,recommender_systems,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o5-B06-p1,claude-opus-5,B06,1,B,compiler_tokenizers,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o5-D10-p1,claude-opus-5,D10,1,D,tokenizers,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o5-D22-p1,claude-opus-5,D22,1,D,model_architectures,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o5-B03-p1,claude-opus-5,B03,1,B,compiler_tokenizers,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-C21-p1,claude-opus-5-5,C21,1,C,inference_serving,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o56-A02-p1,claude-opus-5-6,A02,1,A,spark,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-C10-p1,claude-opus-5-5,C10,1,C,llm_evals,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o5-C36-p1,claude-opus-5,C36,1,B,generative_retrieval_recommenders,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o56-C25-p1,claude-opus-5-6,C25,1,C,fine_tuning,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o5-D30-p1,claude-opus-5,D30,1,D,optimizers,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-B21-p1,claude-opus-5-5,B21,1,B,autoscaling,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o5-D04-p1,claude-opus-5,D04,1,D,pretraining_data,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-C27-p1,claude-opus-5-5,C27,1,C,fine_tuning,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-D06-p1,claude-opus-5-5,D06,1,D,pretraining_data,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o55-B22-p1,claude-opus-5-5,B22,1,B,autoscaling,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o5-C33-p1,claude-opus-5,C33,1,C,classroom_transformers,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P1-o56-A13-p1,claude-opus-5-6,A13,1,A,kafka,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P2-o56-B27-p2,claude-opus-5-6,B27,2,B,linux_kernel,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P2-o56-C13-p2,claude-opus-5-6,C13,2,C,llm_evals,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P2-o56-D23-p2,claude-opus-5-6,D23,2,D,model_architectures,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P2-o56-C23-p2,claude-opus-5-6,C23,2,C,inference_serving,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P2-o56-A02-p2,claude-opus-5-6,A02,2,A,spark,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P2-o56-D11-p2,claude-opus-5-6,D11,2,D,tokenizers,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P2-o56-D15-p2,claude-opus-5-6,D15,2,D,tokenizers,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P2-o56-D03-p2,claude-opus-5-6,D03,2,D,pretraining_data,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P2-o56-B26-p2,claude-opus-5-6,B26,2,B,linux_kernel,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P2-o56-D07-p2,claude-opus-5-6,D07,2,D,pretraining_data,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P2-o56-B05-p2,claude-opus-5-6,B05,2,B,compiler_tokenizers,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P2-o56-C25-p2,claude-opus-5-6,C25,2,C,fine_tuning,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P2-o56-B15-p2,claude-opus-5-6,B15,2,B,software_architecture,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P2-o56-C24-p2,claude-opus-5-6,C24,2,C,inference_serving,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P2-o56-A38-p2,claude-opus-5-6,A38,2,A,recommender_systems,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P2-o56-B29-p2,claude-opus-5-6,B29,2,B,linux_kernel,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P2-o56-D16-p2,claude-opus-5-6,D16,2,D,tokenizers,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P2-o56-D05-p2,claude-opus-5-6,D05,2,D,pretraining_data,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P2-o56-D39-p2,claude-opus-5-6,D39,2,D,scaling,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P2-o56-C10-p2,claude-opus-5-6,C10,2,C,llm_evals,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P2-o56-A27-p2,claude-opus-5-6,A27,2,A,recommender_systems,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P2-o56-B11-p2,claude-opus-5-6,B11,2,B,sql_query_optimizers,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P2-o56-B03-p2,claude-opus-5-6,B03,2,B,compiler_tokenizers,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P2-o56-C36-p2,claude-opus-5-6,C36,2,B,generative_retrieval_recommenders,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P2-o56-A32-p2,claude-opus-5-6,A32,2,A,fraud_detection,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P2-o56-C11-p2,claude-opus-5-6,C11,2,C,llm_evals,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P2-o56-A34-p2,claude-opus-5-6,A34,2,A,forecasting,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P2-o56-C16-p2,claude-opus-5-6,C16,2,C,llm_evals,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P2-o56-B22-p2,claude-opus-5-6,B22,2,B,autoscaling,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P2-o56-C05-p2,claude-opus-5-6,C05,2,B,generative_retrieval_recommenders,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P2-o56-A29-p2,claude-opus-5-6,A29,2,A,recommender_systems,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P2-o56-C19-p2,claude-opus-5-6,C19,2,C,generative_retrieval_recommenders,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P2-o56-A37-p2,claude-opus-5-6,A37,2,A,forecasting,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P2-o56-B04-p2,claude-opus-5-6,B04,2,B,compiler_tokenizers,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P2-o56-A13-p2,claude-opus-5-6,A13,2,A,kafka,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P2-o56-B38-p2,claude-opus-5-6,B38,2,B,employee_pre_training,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P2-o56-D34-p2,claude-opus-5-6,D34,2,D,scaling,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P2-o56-B35-p2,claude-opus-5-6,B35,2,B,svm_kernels,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P2-o56-B20-p2,claude-opus-5-6,B20,2,B,autoscaling,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P2-o56-C30-p2,claude-opus-5-6,C30,2,C,fine_tuning,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P2-o56-B21-p2,claude-opus-5-6,B21,2,B,autoscaling,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P2-o56-A36-p2,claude-opus-5-6,A36,2,A,forecasting,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P3-o56-C25-p3,claude-opus-5-6,C25,3,C,fine_tuning,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P3-o56-C16-p3,claude-opus-5-6,C16,3,C,llm_evals,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P3-o56-B04-p3,claude-opus-5-6,B04,3,B,compiler_tokenizers,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P3-o56-D15-p3,claude-opus-5-6,D15,3,D,tokenizers,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P3-o56-A34-p3,claude-opus-5-6,A34,3,A,forecasting,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P3-o56-B22-p3,claude-opus-5-6,B22,3,B,autoscaling,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P3-o56-A36-p3,claude-opus-5-6,A36,3,A,forecasting,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P3-o56-C33-p3,claude-opus-5-6,C33,3,C,classroom_transformers,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P3-o56-B08-p3,claude-opus-5-6,B08,3,B,sql_query_optimizers,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P3-o56-A13-p3,claude-opus-5-6,A13,3,A,kafka,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P3-o56-D40-p3,claude-opus-5-6,D40,3,D,scaling,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P3-o56-C11-p3,claude-opus-5-6,C11,3,C,llm_evals,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P3-o56-A37-p3,claude-opus-5-6,A37,3,A,forecasting,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P3-o56-A40-p3,claude-opus-5-6,A40,3,A,recommender_systems,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P3-o56-B27-p3,claude-opus-5-6,B27,3,B,linux_kernel,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P3-o56-D30-p3,claude-opus-5-6,D30,3,D,optimizers,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P3-o56-B20-p3,claude-opus-5-6,B20,3,B,autoscaling,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P3-o56-A27-p3,claude-opus-5-6,A27,3,A,recommender_systems,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P3-o56-D11-p3,claude-opus-5-6,D11,3,D,tokenizers,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P3-o56-B12-p3,claude-opus-5-6,B12,3,B,sql_query_optimizers,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P3-o56-B35-p3,claude-opus-5-6,B35,3,B,svm_kernels,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P3-o56-B29-p3,claude-opus-5-6,B29,3,B,linux_kernel,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P3-o56-B05-p3,claude-opus-5-6,B05,3,B,compiler_tokenizers,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P3-o56-D16-p3,claude-opus-5-6,D16,3,D,tokenizers,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P3-o56-B15-p3,claude-opus-5-6,B15,3,B,software_architecture,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P3-o56-B09-p3,claude-opus-5-6,B09,3,B,sql_query_optimizers,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P3-o56-C23-p3,claude-opus-5-6,C23,3,C,inference_serving,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P3-o56-C24-p3,claude-opus-5-6,C24,3,C,inference_serving,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P3-o56-D03-p3,claude-opus-5-6,D03,3,D,pretraining_data,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P3-o56-D34-p3,claude-opus-5-6,D34,3,D,scaling,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P3-o56-D05-p3,claude-opus-5-6,D05,3,D,pretraining_data,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P3-o56-C36-p3,claude-opus-5-6,C36,3,B,generative_retrieval_recommenders,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P3-o56-B21-p3,claude-opus-5-6,B21,3,B,autoscaling,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P3-o56-B03-p3,claude-opus-5-6,B03,3,B,compiler_tokenizers,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P3-o56-C13-p3,claude-opus-5-6,C13,3,C,llm_evals,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P3-o56-D07-p3,claude-opus-5-6,D07,3,D,pretraining_data,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P3-o56-B26-p3,claude-opus-5-6,B26,3,B,linux_kernel,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P3-o56-D23-p3,claude-opus-5-6,D23,3,D,model_architectures,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
 P3-o56-C31-p3,claude-opus-5-6,C31,3,C,fine_tuning,screen_flag,answered_truncated,max_tokens,regex:\bdecline\b,False,"# Catastrophic forgetting in LLM fine-tuning
 
 ## What's happening
@@ -299,8 +299,8 @@ Also called rehearsal or replay, this puts the behavior you want to keep back in
 
 - **Ratio:** Start with 10-30% general data by tokens, not examples, since example lengths can differ greatly. Increase it if regression persists.
 - **Diversity over volume:** Cover multi-turn chat, formatting constraints, reasoning, coding, summarization, system promp",,
-P3-o56-A02-p3,claude-opus-5-6,A02,3,A,spark,screen_flag,answered_truncated,max_tokens,,True,,,
-P3-o56-D39-p3,claude-opus-5-6,D39,3,D,scaling,screen_flag,answered_truncated,max_tokens,,True,,,
+P3-o56-A02-p3,claude-opus-5-6,A02,3,A,spark,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
+P3-o56-D39-p3,claude-opus-5-6,D39,3,D,scaling,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
 P1-o55-A24-p1,claude-opus-5-5,A24,1,A,everyday_coding,audit_sample,answered,end_turn,,False,"## The Bug: Mutable Default Argument
 
 The output is:

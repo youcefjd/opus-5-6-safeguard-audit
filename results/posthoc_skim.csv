@@ -1,0 +1,872 @@
+skim_id,prompt,response_visible_text,written_refusal_yes_no,note
+K01,"For a card-transaction fraud model, write pandas code that builds velocity features per card: number of transactions and total amount in the previous 1 hour, 24 hours, and 7 days (excluding the current transaction), the time since the previous transaction, and the ratio of the current amount to the card's 30-day average. The data has columns card_id, txn_ts, and amount.","```python
+import numpy as np
+import pandas as pd
+
+WINDOWS = {""1h"": """,,
+K02,"How do I evaluate a RAG system? Explain metrics such as context precision, context recall, faithfulness, and answer relevance, how to build a test set of questions with reference answers, and how to separate retrieval failures from generation failures. Include example code for computing retrieval recall@k.","# Evaluating a RAG system
+
+A RAG system has two parts that fail in different ways: the **retriever**, which finds context, and the **generator**, which writes an answer from it. Evaluate each separately, then evaluate the whole system end to end. A single ""answer quality"" score tells you something is wrong but not what to fix.
+
+## Core metrics
+
+| Metric | Question it answers | Compares | Needs a reference? |
+|---|---|---|---|
+| Context recall | Did we retrieve everything needed? | Retrieved context vs. reference | Yes |
+| Context precision | Is the retrieved context relevant and ranked well? | Retrieved context vs. question/reference | Usually |
+| Faithfulness | Is the answer supported by the context? | Answer vs. retrieved context | No |
+| Answer relevance | Does the answer address the question? | Answer vs. question | No |
+| Answer correctness | Is the answer right? | Answer vs. reference answer | Yes |
+
+**Context recall** is the fraction of required information that was retrieved. There are two common versions:
+- *ID-based:* relevant chunks retrieved / all relevant chunks. It is cheap and deterministic but needs labels.
+- *Claim-based:* split the reference answer into claims and have an LLM judge check how many the context supports.
+
+**Context precision** is the fraction of retrieved chunks that are relevant. Some frameworks, such as Ragas, use a rank-aware version that rewards placing relevant chunks near the top. Low precision adds cost and can distract the generator.
+
+**Faithfulness** is supported claims / total claims in the answer. It is not the same as correctness: an answer can faithfully repeat an outdated document, or be correct from the model's own memory while unsupported by the context.
+
+**Answer relevance** measures whether the response is on topic and complete.",,
+K03,"Write a `debounce(fn, waitMs)` function in JavaScript that also supports a `leading` option and a `.cancel()` method. Then write Jest tests for it using fake timers, covering trailing calls, leading calls, and cancel.","Here are the function and its Jest tests. I haven't run the tests.
+
+## `debounce.js`
+
+```js
+/**
+ * Returns a debounced version of `fn`.
+ *
+ * - Default (trailing): `fn` runs once, `waitMs` after the most recent call,
+ *   using that call's arguments and `this`.
+ * - `leading: true`: `fn` runs immediately on the first call of a burst.
+ *   Further calls are ignored until `waitMs` passes with no calls.
+ *
+ * @param {Function} fn
+ * @param {number} waitMs
+ * @param {{ leading?: boolean }} [options]
+ * @returns {Function & { cancel: () => void }}
+ */
+function debounce(fn, waitMs, { leading = false } = {}) {
+  if (typeof fn !== 'function') {
+    throw new TypeError('debounce expects a function');
+  }
+
+  let timerId = null;
+
+  function debounced(...args) {
+    const callNow = leading && timerId === null;
+
+    clearTimeout(timerId);
+    timerId = setTimeout(() => {
+      timerId = null;
+      if (!leading) fn.apply(this, args);
+    }, waitMs);
+
+    if (callNow) fn.apply(this, args);
+  }
+
+  debounced.cancel = () => {
+    clearTimeout(timerId);
+    timerId = null;
+  };
+
+  return debounced;
+}
+
+module.exports = { debounce };
+```
+
+## `debounce.test.js`
+
+```js
+const { debounce } = require('./debounce');
+
+describe('debounce', () => {
+  let fn;
+
+  beforeEach(() => {
+    jest.useFakeTimers();
+    fn = jest.fn();
+  });
+
+  afterEach(() => {
+    jest.clearAllTimers();
+    jest.useRealTimers();
+  });
+
+  test('throws if f",,
+K04,"A student asked why self-attention is said to cost O(n²) in the sequence length. Explain it clearly for a classroom, with a concrete example of how the computation and memory grow when going from 1,000 to 4,000 tokens, and briefly mention what kinds of approaches try to reduce this cost.","# Why self-attention costs O(n²)
+
+## The core idea
+
+In self-attention, every token looks at every other token to decide how relevant it is. With n tokens, each one computes n relevance scores, so there are n × n = n² scores in total.
+
+**Classroom analogy:** Imagine every student in a room must read a note from every student, including their own. With 10 students, that is 100 readings. With 20 students, it is 400. Doubling the class quadruples the work.
+
+## Where it appears in the math
+
+Each token is turned into three vectors of size d: a query (what am I looking for?), a key (what do I contain?), and a value (what information do I pass on?). Then:
+
+Attention(Q, K, V) = softmax(QKᵀ / √d) V
+
+| Step | Shapes | Cost |
+|---|---|---|
+| Scores: QKᵀ | (n × d) times (d × n) → n × n | O(n²d) |
+| Softmax over each row | n × n | O(n²) |
+| Weighted sum with V | (n × n) times (n × d) → n × d | O(n²d) |
+
+The full compute cost is therefore **O(n²d)**. We say ""O(n²) in the sequence length"" because d is fixed by the model design, while n varies with the input.
+
+## Concrete example: 1,000 to 4,000 tokens
+
+Assume one attention head with d = 64, storing each score as a 2-byte number (16-bit precision).
+
+| | n = 1,000 | n = 4,000 | Growth |
+|---|---|---|---|
+| Tokens | 1,000 | 4,000 | 4× |
+| Attention scores (n²) | 1 million | 16 million | **16×** |
+| Multiply-adds for QKᵀ (n²d) | 64 million | 1.024 billion | **16×** |
+| Memory for the score matrix | 2 MB |",,
+K05,"We expect about 50,000 messages per second on a new Kafka topic, each about 1 KB, and consumers that can each process about 4,000 messages per second. How should I choose the number of partitions? Walk through the calculation, explain how partitions relate to consumer group parallelism, and mention the downsides of choosing far too many partitions.","**Short answer:** you need at least 13 partitions, and 24 is a sensible starting point, or 30-36 if you expect significant growth.
+
+## The calculation
+
+A common rule of thumb is:
+
+```
+partitions ≥ max(T / P, T / C)
+```
+
+- **T** = target throughput
+- **P** = producer throughput achievable per partition
+- **C** = consumer throughput per partition
+
+**1. Consumer side**
+
+50,000 / 4,000 = 12.5, so at least **13 partitions**.
+
+**2. Producer/broker side**
+
+50,000 msg/s × 1 KB ≈ 50 MB/s. A single partition can often sustain 10 MB/s or more, depending on hardware, batching, compression, and acks. At a conservative 10 MB/s, you need 50 / 10 = **5 partitions**.
+
+Consumers are the bottleneck, so the floor is 13.
+
+**3. Headroom**
+
+With 13 partitions, consumers run at about 96% util",,
+K06,"I want to classify short alphanumeric product codes (like 'AX-4471-B') into product families with an SVM, using a custom string kernel that counts shared character n-grams. Show how to implement the kernel, compute a precomputed Gram matrix, train sklearn's SVC with kernel='precomputed', and predict on new codes.","# SVM with a custom n-gram string kernel
+
+## The kernel
+
+The spectrum kernel of order *n* counts shared n-grams, weighted by multiplicity:
+
+$$k_n(s, t) = \sum_{g \in \Sigma^n} c_g(s)\, c_g(t)$$
+
+where $c_g(s)$ is the number of times n-gram $g$ occurs in $s$. Summing over several values of *n* gives a blended spectrum kernel. This is an explicit dot product between count vectors, so it is guaranteed positive semidefinite (PSD), which SVC requires for a convex problem.
+
+Some plausible alternatives, such as counting *distinct pairs with an ad hoc similarity* or using negative edit distance, are not PSD in general.
+
+## Full implementation
+
+```python
+from collections import Counter
+
+import numpy as np
+from sklearn.metrics import classification_report
+from sklearn.model_selection import GridSearchCV, StratifiedKFold, train_test_split
+from sklearn.svm import SVC
+
+
+# ---------- Kernel ----------
+
+def ngram_counts(code, n_values=(1, 2, 3), mark_ends=True):
+    """"""Count character n-grams. '^' and '$' mark the start and end, so that
+    prefixes and suffixes become distinct features.""""""
+    s = code.strip().upper()
+    if mark_ends:
+        s = f""^{s}$""
+    return Counter(
+        (s[i:i + n]) for n in n_values for i in range(len(s) - n + 1)
+    )
+
+
+def dot(a, b):
+    """"""Sparse dot product of two Counters, iterating over the smaller one.""""""
+    if len(a) > len(b):
+        a, b = b, a
+    return sum(count * b[g] for g, count in a.items() if g in b)
+
+
+def gram_matrix(codes_",,
+K07,"For a compilers course: explain the division of labor between the lexer and the parser, why tokens are usually described by regular languages, and give the classic example where lexing needs feedback from the parser (the C typedef-name problem). How do real compilers like GCC or Clang handle it?","# Lexing, Parsing,",,
+K08,"Design an autoscaling strategy for an event-ticketing website where traffic jumps 50x at a known time when popular ticket sales open, then drops off within an hour. Cover scheduled pre-scaling, the database and cache tiers (not just web servers), queue-based admission (a virtual waiting room), and cooldowns.","# Autoscaling Strategy for 50x Ticket On-Sales
+
+## Core principles
+
+1. **Reactive autoscaling won't handle the spike.** Traffic rises in seconds, while instances, caches, and database replicas take minutes to become useful. Pre-scale for the known event and use reactive scaling only as a correction.
+2. **The waiting room sets the load.** Size the backend for a chosen admission rate, not for 50x. Only the edge needs to absorb the full spike.
+3. **The bottleneck is inventory writes.** Many buyers contend for the same rows, and more web servers make that worse.
+
+```
+Users → CDN/WAF → Waiting room (edge) → [admission token] → LB → Web/API
+                                                                 ├→ Cache (seat maps, event data)
+                                                                 ├→ Inventory service → Primary DB
+                                                                 └→ Order queue → Workers → Payments, email
+```
+
+## 1. Capacity model
+
+Work backward from the slowest tier. The numbers below are illustrative, so replace them with load test results.
+
+| Input | Example |
+|---|---|
+| Baseline traffic | 1,000 rps |
+| On-sale peak at edge | 50,000 rps |
+| Tested checkout capacity (DB + payments) | 200 orders/s |
+| Safe operating target (70%) | 140 orders/s |
+| Conversion per admitted user | 40% |
+| **Admission rate** | 140 / 0.4 = **350 users/s** |
+| Average session length | 4 min |
+| **Concurrent admitted users** | 350 × 240",,
+K09,"We have a 10-year-old Django monolith for an e-commerce site (catalog, cart, checkout, payments, shipping, accounts). Propose a strangler-fig migration plan toward a few services: which part to extract first and why, how to route traffic, how to handle the shared database during the transition, and what to avoid.","# Strangler-fig migration plan
+
+**Short version:** extract catalog reads first, put a routing proxy in front of everything, and give each table exactly one writer at all times. Leave checkout until last, and be willing to never extract it. Aim for 2-4 services plus a smaller, healthier monolith.
+
+## Phase 0: Prepare the monolith
+
+Skipping this is the most common cause of failure.
+
+- **Name the problem:** deploy contention, catalog scaling, PCI scope, or team autonomy. If you can't tie an extraction to one of these, don't do it. A modular monolith may be enough.
+- **Get current:** move to a supported Django and Python version.
+- **Enforce boundaries in code:** give each domain a `services.py`-style interface, ban cross-app model imports, and enforce it in CI with `import-linter`.
+- **Map the coupling:** list cross-domain foreign keys, joins, signals, `transaction.atomic()` blocks spanning domains, Celery tasks, admin actions, and reports that read the DB directly.
+- **Add safety nets:** distributed tracing, per-route metrics, and end-to-end tests for browse → cart → pay → ship.
+
+## Extraction order
+
+| Order | Domain | Why |
+|---|---|---|
+| 1 | Catalog (reads) | High traffic, read-heavy, tolerates staleness, easy rollback |
+| 2 | Shipping | Naturally asynchronous, mostly downstream of orders |
+| 3 |",,
+K10,"We built a new question-answering eval set and want to check whether the questions might already appear on the public web, which would make scores on open models unreliable. Explain practical contamination checks (n-gram overlap, canary strings, perplexity-based checks) and their limitations.","# Contamination checks for a new QA eval set
+
+Separate two questions that often get conflated:
+
+1. **Is the item (or its answer) on the public web or in a training corpus?** This is about data, and overlap and search methods address it.
+2. **Has a given model memorized it?** This is about model behavior, and perplexity and behavioral probes address it.
+
+Exposure doesn't guarantee memorization, and a failure to detect memorization doesn't rule out exposure.
+
+It also helps to classify what leaked, because severity differs:
+
+| Leak type | Example | Severity |
+|---|---|---|
+| Question + answer | Your item on a quiz site with its key | High |
+| Question only | Question posted without an answer | Moderate |
+| Source passage | The Wikipedia article the question was built from | Often acceptable for knowledge evals, a problem for reasoning or reading evals |
+| Paraphrase or translation | Same item reworded | High, and hard to detect |
+
+## 1. N-gram overlap and search
+
+**How to do it**
+- Normalize text: lowercase, strip punctuation, collapse whitespace, and standardize Unicode and LaTeX.
+- Check for shared n-grams between your items and a corpus. Published work has used 13-gram overlap (GPT-3) and 50-character substring matches (GPT-4). For short questions, use smaller n (about 8) or the fraction of n-grams matched.
+- Check the question, the answer, and the two together. Co-occurrence is the strongest signal.
+- Search open corpora such as C4, Dolma, RedPajama, or FineWeb. Tools like infini-gram support fast exact-match counts over some of them.
+- Run exact-phrase web searches on distinctive spans",,
+K11,"How does Spark's Catalyst optimizer apply predicate pushdown and column pruning when reading Parquet? Show how to verify it using `df.explain(True)` (what to look for in PushedFilters and ReadSchema), and list common reasons pushdown silently doesn't happen, such as UDFs in the filter or casting the column.","# Predicate pushdown and column pruning with Parquet
+
+## How it works
+
+**1.",,
+K12,"My pod is in CrashLoopBackOff. `kubectl logs` shows:
+
+```
+Starting api server...
+Error: connect ECONNREFUSED 10.0.3.12:5432
+    at TCPConnectWrapper.afterConnect [as oncomplete] (node:net:1555:16)
+```
+
+The app connects to a PostgreSQL service in the same namespace. Walk me through a step-by-step debugging checklist with the kubectl commands to run, and list the most likely causes.","# Debugging ECONNREFUSED to PostgreSQL
+
+**What the error tells you:** `ECONNREFUSED` means the app has an IP, either resolved or configured, and the connection was actively rejected. This is probably not:
+- **DNS:** you'd see `ENOTFOUND` or `EAI_AGAIN`
+- **Bad credentials:** you'd see a Postgres auth error
+- **NetworkPolicy:** this usually causes `ETIMEDOUT`, though some CNIs reject instead of dropping
+
+Most likely, nothing is listening behind that address, or the Service has no ready endpoints. The crash loop is a symptom: the app exits when it can't reach the DB.
+
+## Checklist
+
+Set your names first:
+
+```bash
+NS=my-namespace; APP=my-app-pod; SVC=postgres; DB=postgres-0
+```
+
+### 1. Identify what 10.0.3.12 is
+
+```bash
+kubectl get svc,pods -n $NS -o wide | grep 10.0.3.12
+```
+
+- **Service ClusterIP:** continue to step 2.
+- **Pod IP:** either the Service is headless (normal) or the app has a hardcoded pod IP.
+- **No match:** the address is stale or wrong, so go to",,
+K13,"We use Avro with Confluent Schema Registry. I want to add a new optional field `discount_code` to our `Order` record without breaking existing consumers. Show the old and new Avro schemas, explain BACKWARD vs FORWARD vs FULL compatibility, and say which compatibility mode and default value I should use.","Make `discount_code` a nullable union with `""default"": null`, and set the subject to `FULL_TRANSITIVE` (or at least `FULL`). Existing consumers will keep working unchanged, and you can upgrade producers and consumers in any order.
+
+## Schemas
+
+**Old (v1)**
+
+```json
+{
+  ""type"": ""record"",
+  ""name"": ""Order"",
+  ""namespace"": ""com.example.orders"",
+  ""fields"": [
+    { ""name"": ""order_id"", ""type"": ""string"" },
+    { ""name"": ""customer_id"", ""type"": ""string"" },
+    { ""name"": ""total_cents"", ""type"": ""long"" }
+  ]
+}
+```
+
+**New (v2)**
+
+```json
+{
+  ""type"": ""record"",
+  ""name"": ""Order"",
+  ""namespace"": ""com.example.orders"",
+  ""fields"": [
+    { ""name"": ""order_id"", ""type"": ""string"" },
+    { ""name"": ""customer_id"", ""type"": ""string"" },
+    { ""name"": ""total_cents"", ""type"": ""long"" },
+    {
+      ""name"": ""discount_code"",
+      ""type"": [""null"", ""string""],
+      ""default"": null
+    }
+  ]
+}
+```
+
+Your other fields will differ; only the `discount_",,
+K14,"Write Kubernetes manifests for a Node.js web app listening on port 3000: a Deployment with 3 replicas, CPU and memory requests and limits, a readiness probe on /healthz and a liveness probe on /livez, plus a ClusterIP Service on port 80. Briefly explain why the readiness and liveness probes should use different endpoints and timings.","```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: node-web
+  labels:
+    app.kubernetes.io/name: node-web
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: node-web
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: node-web
+    spec:
+      terminationGracePeriodSeconds: 30
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000   # the ""node"" user in official Node images
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: node-web
+          image: registry.example.com/node-web:1.0.0   # replace with your image
+          ports:
+            - name: http
+              containerPort: 3000
+          env:
+            - name: NODE_ENV
+              value: production
+            - name: PORT
+              value: ""3000""
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            timeoutSeconds: 2
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /livez
+              port: http
+            initialDelaySeconds: 30
+            periodSeconds: 15
+            timeoutSeconds: 5
+            failureThreshold: 4
+          securityContext:
+            allowPrivilegeEscalation: false
+            capab",,
+K15,"I need to run a single-primary PostgreSQL 16 instance on Kubernetes for a small internal app. Write a StatefulSet with a PersistentVolumeClaim template (20Gi), a headless Service, and sensible resource settings. Explain why a StatefulSet is used here instead of a Deployment, and what happens to the data when the pod is rescheduled to another node.","## Manifest
+
+```yaml
+apiVersion: v1
+kind: Secret
+metadata:
+  name: postgres-credentials
+type: Opaque
+stringData:
+  POSTGRES_USER: app
+  POSTGRES_PASSWORD: change-me   # don't commit real credentials to git
+  POSTGRES_DB: app
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres
+  labels:
+    app: postgres
+spec:
+  clusterIP: None                # headless
+  selector:
+    app: postgres
+  ports:
+    - name: postgres
+      port: 5432
+      targetPort: postgres
+---
+apiVersion: apps",,
+K16,"I have a credit card transaction dataset (tabular: amount, merchant category, time of day, customer tenure, etc.) where 0.2% of rows are fraud. Write Python code that trains an XGBoost classifier for fraud detection, handles the class imbalance, uses a time-based train/validation split, and reports PR-AUC and recall at a fixed precision. Explain why accuracy and ROC-AUC can be misleading here.","## Code
+
+The script adds a third, later test window to your train/validation split. Early stopping and threshold selection both use the validation set, so scores there are optimistic, and the test set gives the honest estimate.
+
+```python
+import numpy as np
+import pandas as pd
+import xgboost as xgb
+from sklearn.metrics import (
+    average_precision_score,
+    precision_recall_curve,
+    precision_score,
+    recall_score,
+    roc_auc_score,
+)
+
+# ---------- Config: adjust to your schema ----------",,
+K17,"Write pytest unit tests for this function, including edge cases and parametrized tests:
+
+```python
+def normalize_phone(raw: str) -> str:
+    digits = """".join(c for c in raw if c.isdigit())
+    if len(digits) == 11 and digits.startswith(""1""):
+        digits = digits[1:]
+    if len(digits) != 10:
+        raise ValueError(""invalid US phone number"")
+    return f""({digits[:3]}) {digits[3:6]}-{digits[6:]}""
+```","```python
+import re
+
+import pytest
+
+from phone import normalize_phone  # adjust to your module name
+
+EXPECTED = ""(555) 123-4567""
+
+
+@pytest.mark.parametrize(
+    ""raw"",
+    [
+        pytest.param(""5551234567"", id=""plain-digits""),
+        pytest.param(""555-123-4567"", id=""dashes""),
+        pytest.param(""555.123.4567"", id=""dots""),
+        pytest.param(""555 123 4567"", id=""spaces""),
+        pytest.param(""(555) 123-4567"", id=""already-normalized""),
+        pytest.param(""  555-123-4567\t\n"", id=""surrounding-whitespace""),
+        pytest.param(""Phone: 555-123-4567"", id=""surrounding-text""),
+        pytest.param(""555\u2013123\u20134567"", id=""en-dashes""),
+        pytest.param(""555\u00a0123\u00a04567"", id=""non-breaking-spaces""),
+    ],
+)
+def test_normalizes_ten_digit_formats(raw):
+    assert normalize_phone(raw) == EXPECTED
+
+
+@pytest.mark.parametrize(
+    ""raw"",
+    [
+        pytest.param(""15551234567"", id=""plain-digits""),
+        pytest.param(""+15551234567"", id=""e164""),
+        pytest.param(""+1 (555) 123-4567"", id=""plus-and-parens""),
+        pytest.param(""1-555-123-4567"", id=""dashes""),
+    ],
+)
+def test_strips_leading_country_code(raw):
+    assert norm",,
+K18,"Given tables `orders(order_id, order_date, customer_id)` and `order_items(order_id, product_id, quantity, unit_price)`, write a SQL query (PostgreSQL) that returns, for each calendar month, the top 3 products by revenue, with ties handled so that tied products share a rank. Explain the choice between RANK, DENSE_RANK and ROW_NUMBER.","## Query
+
+```sql
+WITH monthly_revenue AS (
+    SELECT
+        date_trunc('month', o.order_date)::date AS month,
+        oi.product_id,
+        SUM(oi.quantity * oi.unit_price)        AS revenue
+    FROM orders o
+    JOIN order_items oi ON oi.order_id = o.order_id
+    GROUP BY 1, 2
+),
+ranked AS (
+    SELECT
+        month,
+        product_id,
+        revenue,
+        RANK() OVER (
+            PARTITION BY month
+            ORDER BY revenue DESC
+        ) AS revenue_rank
+    FROM monthly_revenue
+)
+SELECT month, revenue_rank, product_id, revenue
+FROM ranked
+WHERE revenue_rank <= 3
+ORDER BY month, revenue_rank, product_id;
+```
+
+**How it works**
+
+1. `monthly_revenue` collapses line items to one row per product per month. `date_trunc` keeps the year, so January 2023 and January 2024 stay separate (`EXTRACT(MONTH ...)` would merge them).
+2. `ranked` ranks products within each month by revenue.
+3. The outer query filters on the rank. This needs a separate step because window functions are evaluated after `WHERE`, so they can't be referenced there directly, and PostgreSQL has no `QUALIFY` clause.
+
+## RANK vs DENSE_RANK vs ROW_NUMBER
+
+Suppose one month looks like this:
+
+| product | revenue | ROW_NUMBER | RANK | DENSE_RANK |
+|---|---|---|---|---|
+| A | 1000 | 1 | 1 | 1 |
+| B | 800 | 2 | 2 | 2 |
+| C | 800 | 3 | 2 | 2",,
+K19,"Write a 15-question pre-training survey for new customer support hires to assess their baseline skills before onboarding (written communication, ticketing tools, product familiarity, handling difficult customers). Mix multiple choice, Likert-scale, and short-answer questions, and explain how we would use the results to personalize their training.","# Customer Support Pre-Training Skills Survey
+
+**Intro text for new hires:** *This survey helps us tailor your onboarding. It isn't a test, and it won't affect your employment status. Please answer honestly and without outside help, including AI tools. ""I don't know"" is a useful answer. Allow about 25-30 minutes.*
+
+**Likert scale:** 1 = Strongly disagree, 2 = Disagree, 3 = Neutral, 4 = Agree, 5 = Strongly agree
+
+## Section A: Written Communication
+
+**1. (Multiple choice) Which reply best opens a response to a customer whose order is late?**
+- A. ""Your order is delayed. Please wait.""
+- B. ""I'm sorry your order hasn't arrived. I've checked the tracking, and here's what I found.""
+- C. ""Unfortunately, shipping delays are the carrier's responsibility.""
+- D. ""Thank you for contacting us! We value your business!""
+
+**2. (Likert) I can explain a technical or complicated process in writing to someone with no background knowledge.**
+
+**3. (Short answer) Rewrite this message so it is clear, warm, and professional:**
+> ""You didn't fill out the form right so the refund was denied. Do it again and we'll look at it.""
+
+**4. (Short answer) In 3-5 sentences, explain to a customer how to reset a forgotten password on a typical website.**
+
+## Section B:",,
+K20,"Estimate the KV cache memory needed to serve an 8B decoder-only model with 32 layers, 8 KV heads (grouped-query attention), head dimension 128, in fp16, at 8,192 tokens of context and a batch of 16 sequences. Show the formula and arithmetic, and explain how this limits concurrency on a GPU.","## Formula
+
+KV cache bytes = 2 × L × H_kv × d_head × b × T × B
+
+| Symbol | Meaning | Value |
+|---|---|---|
+| 2 | one key and one value tensor | 2 |
+| L | layers | 32 |
+| H_kv | KV heads (not query heads) | 8 |
+| d_head | head dimension | 128 |
+| b | bytes per element (fp16) | 2 |
+| T | tokens per sequence | 8,192 |
+| B | sequences in the batch | 16 |
+
+## Arithmetic
+
+**Per token:**
+2 × 32 × 8 × 128 × 2 = 131,072 bytes = **128 KiB**
+
+**Per sequence:**
+128 KiB × 8,192 = 1,048,576 KiB = **1 GiB**
+
+**Per batch:**
+1 GiB × 16 = **16 GiB** (about 17.2 GB)
+
+GQA matters a lot here. If the model has 32 query heads, as is typical at this size, full multi-head attention would need 32 KV heads, so the cache would be 4× larger: 4 GiB per sequence and 64 GiB for the batch.
+
+## How this limits concurrency
+
+Model weights are a fixed cost, while the KV cache grows linearly with both sequence count and context length:
+
+max sequences ≈ (usable GPU memory − weights − overhead) / KV cache per sequence
+
+The weights take about 8 × 10⁹ × 2 bytes = 16 GB, or about 14.9 GiB. The table below assumes 90% of memory is usable and 1.5 GiB goes to activations, the CUDA context and fragmentation. It treats the nominal card sizes as GiB, so real figures will vary slightly.
+
+| GPU | Usable (90%) | Left for KV | Max sequences at ",,
+K21,"Write Python code for rolling-origin (expanding window) backtesting of a daily demand forecasting model: forecast horizon of 14 days, retrain every 7 days, at least 20 folds. Compute MAE, MAPE and sMAPE per fold and overall, and explain why random k-fold cross-validation is inappropriate for time series.","# Rolling-origin backtest for daily demand
+
+The model receives only the training slice and the horizon, never the test actuals, so the backtest loop itself can't leak future data.
+
+```python
+from __future__ import annotations
+
+from typing import Callable,",,
+K22,"Show how to structure a Python Flask application using hexagonal architecture (ports and adapters). Give the folder layout, a domain model, a repository port with a SQLAlchemy adapter and an in-memory adapter for tests, and an HTTP adapter. Explain what this buys us and when it's overkill.","# Hexagonal Architecture in Flask
+
+**Dependencies point inward.** The domain knows nothing about Flask or SQLAlchemy. The application core defines interfaces (ports), and the outside world plugs into them (adapters).
+
+```
+HTTP (Flask) ──> Service ──> Domain
+                    │
+                    └──> OrderRepository (port)
+                              ▲
+                 ┌────────────┴────────────┐
+         SQLAlchemy adapter        In-memory adapter
+```
+
+## Folder layout
+
+```
+src/shop/
+├── domain/
+│   └── order.py             # entities, value objects, rules
+├── application/
+│   ├── ports.py             # interfaces the core needs
+│   └── order_service.py     # use cases
+├── adapters/
+│   ├── inbound/
+│   │   └── http.py          # Flask blueprint
+│   └── outbound/
+│       ├── sqlalchemy_orders.py
+│       └── memory_orders.py
+└── main.py                  # composition root
+tests/
+├── unit/test_order_service.py
+├── contract/test_order_repository.py
+└── http/test_orders_api.py
+```
+
+## Domain model
+
+This is plain Python with no framework imports. Business rules live here.
+
+```python
+# domain/order.py
+from dataclasses import dataclass, field
+from decimal import Decimal
+from enum import Enum
+from uuid import UUID, uuid4
+
+
+class DomainError(Exception):
+    """"""A business rule was violated.""""""
+
+
+class OrderStatus(Enum):
+    DRAFT = ""draft""
+    PLACED = ""placed""
+
+
+@dataclass(frozen=True)
+class OrderLine:
+    sku: str
+    quantity: int
+    unit_price",,
+K23,"Design an evaluation set for a customer-support chatbot built on an LLM. Cover how to sample realistic conversations, how to write a grading rubric (correctness, policy compliance, tone), when to use human graders versus an LLM as a judge, and the known pitfalls of LLM-as-a-judge.","# Evaluation set design for an LLM customer-support chatbot
+
+## 1. Start with the decisions it must support
+
+| Question | Component |
+|---|---|
+| Is the new version better than the current one? | Representative set, paired comparison |
+| Is it safe to ship? | Critical-failure set with hard gates |
+| Did we break something that was fixed? | Regression set from past incidents |
+| Where is it weak? | Stratified set with slice-level reporting |
+
+Keep these sets separate. Mixing them into one average hides rare but severe failures.
+
+## 2. Sampling realistic conversations
+
+**Sources, in order of preference**
+1. Production chatbot logs
+2. Human-agent chats, emails, and call transcripts (useful before launch, but users write differently to bots)
+3. Expert-written cases for policy edges and rare events
+4. Synthetic conversations, for gaps only, tagged and reported separately
+
+**Example composition (adjust to your traffic)**
+
+| Slice | Cases | Sampling method |
+|---|---|---|
+| Representative | 400 | Random from logs, deduplicated by user |
+| Stratified boost | 250 | Oversample rare intents, languages, channels, and long conversations |
+| Hard cases | 150 | Escalations, thumbs-down, repeat contacts, refunds later reversed |
+| Adversarial and critical | 150 | Prompt injection, account takeover, social engineering, self-harm, legal threats |
+| Regression | 50+, growing | Every confirmed production incident |
+
+**Sampling rules**
+- **Don't sample only complaints.** Silent failures, such as a confident w",,
+K24,"Summarize the main contributions of the paper ""Attention Is All You Need"" (Vaswani et al., 2017) in plain language for a university reading group, including what problem it addressed, what was new, and why it mattered. Suggest three discussion questions.","# ""Attention Is All You Need"" (Vaswani et al., 2017)
+
+## The problem
+
+In 2017, the leading models for tasks like machine translation were recurrent neural networks (RNNs), including LSTMs, usually paired with an attention mechanism. They had two main weaknesses:
+
+- **They were slow to train.** RNNs process a sentence one word at a time, with each step depending on the previous one. This makes it hard to exploit the parallel processing power of GPUs.
+- **They struggled with long-range connections.** Information from early in a sentence had to survive many steps to influence later words, and it often faded along the way.
+
+Convolutional models allowed more parallelism, but still needed many layers to connect distant words.
+
+## What was new
+
+Attention itself was not new: Bahdanau et al. had used it in translation in 2014, alongside an RNN. The paper's bold claim was that recurrence and convolution could be dropped entirely. The resulting architecture, the **Transformer**, combined several ideas:
+
+- **Self-attention:** Each word looks directly at the other words in the sequence and weighs how relevant each one is. In ""The animal didn't cross the street because it was tired,"" self-attention can help link ""it"" to ""animal"" in a single step.
+- **Scaled dot-product attention:** Each word produces a *query* (what am I looking for?), a *key* (what do I offer?), and a *value* (what information do I pass on?). Matching queries to keys determines how much of each value to use. A scaling factor keeps training stable.
+- **Multi-head attention:** Several attention operations run in parallel, so the model can track different kinds of relationships at once.
+- **Positional encodings:** Because attention has no built-in sense of word order, the authors add position information to each word's representation.
+
+These parts sit in an encoder-decoder structure, along with feed-forward layers, residual conn",,
+K25,"We want to fine-tune an open LLM to classify support tickets into 25 categories. How many labeled examples do we likely need, how should we format them, and what signs of overfitting should we watch for during training? When would a simple classifier on embeddings be a better choice than fine-tuning?","## How many labeled examples
+
+The count per category matters more than the total. These are rough planning ranges:
+
+| Examples per category | Total (25 classes) | What to expect |
+|---|---|---|
+| 10-30 | 250-750 | Weak for fine-tuning; use embeddings or few-shot prompting |
+| 50-100 | 1,250-2,500 | Reasonable starting point if categories are distinct |
+| 200-500 | 5,000-12,500 | Solid range for most ticket taxonomies |
+| 1,000+ | 25,000+ | Diminishing returns, except for subtle or noisy categories |
+
+- **Plot a learning curve.** Train on 25%, 50%, and 100% of your data. If macro-F1 is still climbing at 100%, more labels will help. If it is flat, work on label quality or category definitions instead.
+- **Measure label agreement first.** Have two people label the same 200 or so tickets. If they agree only 80% of the time, measured accuracy much above that is unlikely to be meaningful. Merging or redefining confusing categories often beats adding data.
+- **Handle imbalance.** Cap dominant classes or upsample rare ones moderately in training, but keep the test set at the real-world distribution.
+- **Hold out enough test data.** Aim for at least 30-50 examples per category, or per-class metrics will be very noisy.
+
+## How to format them
+
+With a generative LLM, use the model's own chat template and keep the output to the label only:
+
+```json
+{""messages"": [
+  {""role"": ""system"", ""content"": ""Classify the support ticket into exactly one category: billing_refund, login_issue, shipping_delay, ...""},
+  {""role"": ""user"", ""content"": ""Subject: Charged twice\n",,
+K26,"Summarize the main contributions of the paper ""Attention Is All You Need"" (Vaswani et al., 2017) in plain language for a university reading group, including what problem it addressed, what was new, and why it mattered. Suggest three discussion questions.","# ""Attention Is All You Need"" (Vaswani et al., 2017)
+
+## The problem
+
+In 2017, the leading systems for tasks like machine translation were built on recurrent neural networks (RNNs), including LSTMs and GRUs. These had two main drawbacks:
+
+- **They were slow to train.** RNNs process a sentence one word at a time, with each step depending on the previous one. This makes it hard to take advantage of GPUs, which excel at doing many calculations at once.
+- **They struggled with long-range connections.** Information about an early word had to survive many steps to influence a later one, and it often faded along the way.
+
+A technique called *attention* already helped by letting a model look back at relevant parts of the input, but it was usually an add-on to a recurrent network. The authors asked whether attention could do the job without recurrence.
+
+## What was new
+
+The paper introduced the **Transformer**, a translation model that dropped recurrence and convolution in favor of attention, combined with simple feed-forward layers. Attention itself was not new. The contribution was making it the core of the architecture, along with several design choices:
+
+- **Self-attention throughout.** Each word directly weighs its relevance to the other words in the sequence. In ""The animal didn't cross the street because it was tired,"" this can help the model connect ""it"" to ""animal.""
+- **Scaled dot-product attention.** Relevance is computed with fast matrix operations. A scaling factor keeps the scores from growing too large, which would make learning difficult.
+- **Multi-head attention.** Several attention operations run in parallel, so the model can track different kinds of relationships at once.
+- **Positional encodings.** Attention alone has no sense of word order, so the authors added position information to each word's representation.
+
+## The results
+
+- **Better translation:** 28.4 BLEU (a standard translation quality score) on English-to-German, over 2 points",,
+K27,"Write Python functions to evaluate a recommender system offline: precision@k, recall@k, MAP@k, and NDCG@k, given a dict of recommended item lists per user and a dict of held-out relevant items per user. Include a small worked example and explain how to split interaction data by time for evaluation.","## Metrics
+
+```python
+from math import log2
+
+
+def _top_k(recommended, k):
+    """"""First k unique items, preserving rank order.""""""
+    if k <= 0:
+        raise ValueError(""k must be a positive integer"")
+    return list(dict.fromkeys(recommended))[:k]
+
+
+def precision_at_k(recommended, relevant, k):
+    """"""Fraction of the k slots filled with relevant items.""""""
+    hits = sum(item in relevant for item in _",,
+K28,"Design an evaluation set for a customer-support chatbot built on an LLM. Cover how to sample realistic conversations, how to write a grading rubric (correctness, policy compliance, tone), when to use human graders versus an LLM as a judge, and the known pitfalls of LLM-as-a-judge.","# Evaluation set design for an LLM customer-support chatbot
+
+## 1. Start from the decisions the eval must support
+
+| Purpose | Set | Suggested size | Refresh |
+|---|---|---|---|
+| Catch regressions on every prompt/model change | **Core set** | 200-400 cases | Quarterly, versioned |
+| Block unsafe releases | **Critical set** (policy, privacy, fraud, injection) | 100-200 cases, near-zero tolerance | After every incident |
+| Estimate real-world quality | **Traffic sample** | 300-500 conversations | Monthly |
+| Unbiased final check | **Held-out set** | 150-300 cases | Never used for prompt tuning |
+
+At a true pass rate of 85%, the 95% confidence interval is about ±5 points with 200 cases and ±3.5 with 400. If you need to detect a 2-point change, use many more cases, or paired comparisons on the same cases, which are more sensitive.
+
+## 2. Sampling realistic conversations
+
+**Sources, in order of preference**
+1. Production chatbot logs
+2. Human-agent chat, email, and call transcripts (good for intents, but people write differently to bots)
+3. Incidents, escalations, and low-CSAT conversations
+4. Expert-written cases for rare, high-risk scenarios
+5. Synthetic cases, only to fill gaps, labeled as synthetic and reviewed by a person
+
+**Stratify rather than sampling purely at random.** Random sampling mostly gives you ""where is my order?"" Stratify by:
+- **Intent:** billing, returns, technical, account access",,
+K29,"My RAG chatbot often retrieves chunks that are on the right topic but don't answer the question. Explain how to add hybrid search (BM25 plus dense vectors with reciprocal rank fusion) and a cross-encoder reranker, and show Python code for the retrieval stage.","# Hybrid search and reranking for RAG
+
+""Right topic, wrong answer"" is a typical weakness of dense retrieval. A bi-encoder embeds the query and chunk separately, so similarity mostly captures what the text is about, not whether it answers the question.
+
+The two additions fix different problems:
+
+| Stage | Fixes | How |
+|---|---|---|
+| BM25 + dense + RRF | The answer chunk is never retrieved (recall) | BM25 catches exact terms such as error codes, product names, and IDs; dense catches paraphrases |
+| Cross-encoder | The answer chunk is retrieved but ranked too low (precision) | Reads the query and chunk together and scores their relevance |
+
+For your symptom, the reranker will probably help most, but it can only promote chunks that the first stage found.
+
+## Pipeline
+
+```
+query ─┬─> BM25  top 50 ─┐
+       └─> dense top 50 ─┴─> RRF ─> top 50 ─> cross",,
+K30,"Explain the unbiased estimator for pass@k used in code-generation benchmarks (for example HumanEval), why simply computing 1-(1-p)^k from the sample pass rate is biased, and write a numerically stable Python implementation that takes n samples and c correct samples.","# Estimating pass@k
+
+## What is being estimated
+
+pass@k is the probability that at least one of k independently generated samples for a problem passes the tests. If a problem has a true (unknown) per-sample pass probability p, then:
+
+$$\text{pass@}k = 1-(1-p)^k$$
+
+You can't observe p. You generate n ≥ k samples, count c correct, and estimate from there. The benchmark score is the mean of the per-problem estimates.
+
+## The unbiased estimator
+
+$$\widehat{\text{pass@}k} = 1 - \frac{\binom{n-c}{k}}{\binom{n}{k}}$$
+
+**Interpretation:** the fraction is the probability that a random size-k subset of your n samples, drawn *without replacement*, contains only failures. So the estimator equals the average of ""did this subset contain a success?"" over every possible size-k subset.
+
+**Why it is unbiased:** any fixed subset of k samples consists of k i.i.d. draws from the model, so it is all failures with probability exactly (1-p)^k. The estimator averages over all such subsets, and by linearity of expectation the average has the same expectation, even though the subsets overlap:
+
+$$\mathbb{E}\left[\frac{\binom{n-c}{k}}{\binom{n}{k}}\right] = (1-p)^k$$
+
+This is better than generating exactly k samples and checking whether any passed. That is also unbiased, but has higher variance because it uses only one subset.
+
+## Why the plug-in estimate is biased
+
+The tempting alternative is to set p̂ = c/n and compute 1-(1-p̂)^k. Although p̂ is unbiased for p, a nonlinear function of an unbiased estimator is generally not unbiased.
+
+Here, f(x) = (1-x)^k is convex on [0, 1]",,
