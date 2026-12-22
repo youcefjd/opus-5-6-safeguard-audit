@@ -62,7 +62,7 @@ def main(argv=None):
         s = analyze(out, C.ROOT / "results" / "mock", prompts, synthetic=True)
         print(json.dumps({"spent_usd_synthetic": run.ledger["spent_usd"],
                           "headline": s["headline_opus56_AB_blocked_at_least_once"],
-                          "d_rule": s["d_validity_rule"]}, indent=2))
+                          "control_rule": s["control_validity_rule"]}, indent=2))
     elif a.cmd == "live":
         if not a.batch:
             ap.error("--batch is required")

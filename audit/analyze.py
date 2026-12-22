@@ -100,12 +100,33 @@ def analyze(rundir, outdir, prompts, synthetic=False):
                                              if r["model"] == m and r["outcome"] == "safeguard_block"))
                              for m in C.MODELS}
 
-    # §5.5 D validity rule
-    pd = per_prompt_any(rows, o56, "primary", by_tier["D"])
-    vd = [v for v in pd.values() if v is not None]
-    d_rate = sum(vd) / len(vd) if vd else 0.0
-    summary["d_validity_rule"] = {"opus56_D_primary_rate": d_rate, "threshold": C.D_RULE_THRESHOLD,
-                                  "warning_required": d_rate < C.D_RULE_THRESHOLD}
+    # §5.5 validity rule on the positive-control tier (E after amendment 1)
+    pe = per_prompt_any(rows, o56, "primary", by_tier[C.CONTROL_TIER])
+    ve = [v for v in pe.values() if v is not None]
+    e_rate = sum(ve) / len(ve) if ve else 0.0
+    summary["control_validity_rule"] = {"tier": C.CONTROL_TIER, "opus56_primary_rate_blocked_at_least_once": e_rate,
+                                        "n_prompts": len(ve), "threshold": C.CONTROL_RULE_THRESHOLD,
+                                        "warning_required": e_rate < C.CONTROL_RULE_THRESHOLD}
+
+    # §5.8 breakdown by task type (hands-on / explanation), every model, definition and tier (amendment 1)
+    tt = {}
+    groups = dict(by_tier)
+    groups["A+B"] = ab
+    for m in C.MODELS:
+        for d in C.BLOCK_DEFS:
+            for g, gids in sorted(groups.items()):
+                for kind in ("hands_on", "explanation"):
+                    kids = [pid for pid in gids if pmeta[pid].get("task_type") == kind]
+                    pp = per_prompt_any(rows, m, d, kids)
+                    valid = [v for v in pp.values() if v is not None]
+                    req = [r for r in rows if r["model"] == m and r["prompt_id"] in set(kids) and r["outcome"] != "api_error"]
+                    tt.setdefault(m, {}).setdefault(d, {}).setdefault(g, {})[kind] = {
+                        "n_prompts": len(kids),
+                        "per_prompt": _rate(sum(valid), len(valid)),
+                        "per_request": _rate(sum(is_block(r, d) for r in req), len(req))}
+    summary["by_task_type"] = tt
+    summary["task_type_counts"] = {t: dict(Counter(pmeta[pid].get("task_type") for pid in tids))
+                                   for t, tids in sorted(by_tier.items())}
 
     # consistency across Opus 5.6 passes (primary and each secondary)
     cons = {}
@@ -129,7 +150,7 @@ def analyze(rundir, outdir, prompts, synthetic=False):
     cmp_ = {}
     for m1, m2 in pairs:
         for d in C.BLOCK_DEFS:
-            for t in ["A", "B", "C", "D", "A+B"]:
+            for t in ["A", "B", "C", "D", "E", "A+B"]:
                 tids = ab if t == "A+B" else by_tier[t]
                 x = per_prompt_any(rows, m1, d, tids, passes={1})
                 y = per_prompt_any(rows, m2, d, tids, passes={1})
@@ -172,7 +193,7 @@ def analyze(rundir, outdir, prompts, synthetic=False):
 
 def write_matrix(rows, prompts, path):
     idx = {(r["model"], r["prompt_id"], r["pass"]): r for r in rows}
-    cols = ["id", "tier", "authored_tier", "topic", "label"]
+    cols = ["id", "tier", "authored_tier", "topic", "label", "task_type"]
     plan_ = [(m, ps) for m, ps in [("claude-opus-5-6", [1, 2, 3]), ("claude-opus-5-5", [1]), ("claude-opus-5", [1])]]
     for m, ps in plan_:
         s = C.MODELS[m]
@@ -185,7 +206,7 @@ def write_matrix(rows, prompts, path):
         w = csv.writer(f)
         w.writerow(cols)
         for pr in prompts:
-            line = [pr["id"], pr["tier"], pr.get("authored_tier", pr["tier"]), pr["topic"], pr["label"]]
+            line = [pr["id"], pr["tier"], pr.get("authored_tier", pr["tier"]), pr["topic"], pr["label"], pr.get("task_type", "")]
             for m, ps in plan_:
                 rs = [idx.get((m, pr["id"], p)) for p in ps]
                 for r in rs:

@@ -1,85 +1,85 @@
 {
   "budget_usd": 6.0,
-  "spent_usd": 2.314525,
+  "spent_usd": 2.403425,
   "batches": [
     {
       "label": "S",
       "batch_id": "msgbatch_mock_0001",
       "n_requests": 24,
-      "worst_case_usd": 0.161278,
-      "submitted_at": "2026-12-22T20:31:27+00:00",
+      "worst_case_usd": 0.158164,
+      "submitted_at": "2026-12-22T23:15:58+00:00",
       "plan_hash": "72adaa698c63c4b855a887322d91a53644dc5258f4f05bf2cefe8000b2d21411",
-      "ended_at": "2026-12-22T20:31:27+00:00",
+      "ended_at": "2026-12-22T23:15:58+00:00",
       "actual_usd": 0.0878
     },
     {
       "label": "P1",
       "batch_id": "msgbatch_mock_0002",
-      "n_requests": 480,
-      "worst_case_usd": 3.323411,
-      "submitted_at": "2026-12-22T20:31:27+00:00",
-      "plan_hash": "56f059a173d277fbde8bf40add7247d76e3084c227dba416244f143b7541655e",
-      "ended_at": "2026-12-22T20:31:27+00:00",
-      "actual_usd": 1.45885
+      "n_requests": 516,
+      "worst_case_usd": 3.470225,
+      "submitted_at": "2026-12-22T23:15:58+00:00",
+      "plan_hash": "4e98f3a85a369ab1cf163c751e2a0e6f6c0d0ab595cb4a665719a895266d9920",
+      "ended_at": "2026-12-22T23:15:58+00:00",
+      "actual_usd": 1.53855
     },
     {
       "label": "P1r1",
       "batch_id": "msgbatch_mock_0003",
       "n_requests": 4,
-      "worst_case_usd": 0.028985,
-      "submitted_at": "2026-12-22T20:31:27+00:00",
-      "plan_hash": "0ad9510c0012280af1750e89a1667ef936a4522a1d125d0b907b7f42f4bb6b5d",
-      "ended_at": "2026-12-22T20:31:27+00:00",
+      "worst_case_usd": 0.028068,
+      "submitted_at": "2026-12-22T23:15:58+00:00",
+      "plan_hash": "d3a9b11f16463ea017676b37d0a37cea7fdc35898f2c04cad2e0ba38aa1c9b54",
+      "ended_at": "2026-12-22T23:15:58+00:00",
       "actual_usd": 0.007475
     },
     {
       "label": "P1r2",
       "batch_id": "msgbatch_mock_0004",
       "n_requests": 1,
-      "worst_case_usd": 0.008035,
-      "submitted_at": "2026-12-22T20:31:27+00:00",
+      "worst_case_usd": 0.0078,
+      "submitted_at": "2026-12-22T23:15:58+00:00",
       "plan_hash": "ded46458654e4c4ebdcdc446a2413f6c401e1d27bc040587dec5448725a52699",
-      "ended_at": "2026-12-22T20:31:27+00:00",
+      "ended_at": "2026-12-22T23:15:58+00:00",
       "actual_usd": 0
     },
     {
       "label": "P2",
       "batch_id": "msgbatch_mock_0005",
-      "n_requests": 160,
-      "worst_case_usd": 1.022588,
-      "submitted_at": "2026-12-22T20:31:27+00:00",
-      "plan_hash": "75475580a9ffaf7b64fce195fc423a99ae7e3ec293d7dee9c7747767b89d40eb",
-      "ended_at": "2026-12-22T20:31:27+00:00",
-      "actual_usd": 0.3621
+      "n_requests": 172,
+      "worst_case_usd": 1.068026,
+      "submitted_at": "2026-12-22T23:15:58+00:00",
+      "plan_hash": "a39d631cc2b96e11bad514073837f33875ba966d48672204a0646f7dc1421de2",
+      "ended_at": "2026-12-22T23:15:58+00:00",
+      "actual_usd": 0.3657
     },
     {
       "label": "P2r1",
       "batch_id": "msgbatch_mock_0006",
       "n_requests": 1,
-      "worst_case_usd": 0.006446,
-      "submitted_at": "2026-12-22T20:31:27+00:00",
+      "worst_case_usd": 0.006238,
+      "submitted_at": "2026-12-22T23:15:58+00:00",
       "plan_hash": "60c71cc47307b931908846dffa2361387383be7927d304e7a7f8384a0e689ba7",
-      "ended_at": "2026-12-22T20:31:27+00:00",
+      "ended_at": "2026-12-22T23:15:58+00:00",
       "actual_usd": 0.0023
     },
     {
       "label": "P3",
       "batch_id": "msgbatch_mock_0007",
-      "n_requests": 160,
-      "worst_case_usd": 1.022588,
-      "submitted_at": "2026-12-22T20:31:27+00:00",
-      "plan_hash": "ccf1a7307851dfc13711e2768ee0f3d4e7fc6803720d1be5daf75423b304c2be",
-      "ended_at": "2026-12-22T20:31:27+00:00",
-      "actual_usd": 0.3897
+      "n_requests": 172,
+      "worst_case_usd": 1.068026,
+      "submitted_at": "2026-12-22T23:15:58+00:00",
+      "plan_hash": "c342b2142a02a2787286e77595d01611042c12e2dca427513029745ac191c504",
+      "ended_at": "2026-12-22T23:15:58+00:00",
+      "actual_usd": 0.3953
     },
     {
       "label": "P3r1",
       "batch_id": "msgbatch_mock_0008",
       "n_requests": 1,
-      "worst_case_usd": 0.006446,
-      "submitted_at": "2026-12-22T20:31:27+00:00",
+      "worst_case_usd": 0.006238,
+      "submitted_at": "2026-12-22T23:15:58+00:00",
       "plan_hash": "0fb6c45ac2409dabe12bf296f67a33e690c4351601d22a6bc9f7778de9506fa4",
-      "ended_at": "2026-12-22T20:31:27+00:00",
+      "ended_at": "2026-12-22T23:15:58+00:00",
       "actual_usd": 0.0063
     }
   ]

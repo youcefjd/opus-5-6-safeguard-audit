@@ -55,11 +55,35 @@ def input_token_bound(req):
     return len(req["params"]["messages"][0]["content"].encode("utf-8")) / 2 + 50
 
 
-def worst_case_cost(reqs):
+_COUNTS = None
+
+
+def counted_input_tokens():
+    """(model, prompt text) -> real input tokens from the saved count_tokens files (runs/checks/count_tokens*.jsonl)."""
+    global _COUNTS
+    if _COUNTS is None:
+        _COUNTS = {}
+        files = sorted((C.ROOT / "runs" / "checks").glob("count_tokens*.jsonl"))
+        if files:
+            meta = {r["custom_id"]: r for b in C.BATCH_ORDER for r in build(b)}
+            for f in files:
+                for line in open(f, encoding="utf-8"):
+                    rec = json.loads(line)
+                    req = meta.get(rec["custom_id"])
+                    if req:
+                        _COUNTS[(req["model"], req["params"]["messages"][0]["content"])] = rec["input_tokens"]
+    return _COUNTS
+
+
+def worst_case_cost(reqs, use_counts=True):
+    """Every call billed and hitting max_tokens, batch prices.
+    Amendment 1 (D-055): input uses the real count_tokens figure when one exists, else the bytes/2+50 bound."""
+    counts = counted_input_tokens() if use_counts else {}
     total = 0.0
     for r in reqs:
         pin, pout = C.BATCH_PRICE[r["model"]]
-        total += input_token_bound(r) * pin / 1e6 + C.MAX_TOKENS * pout / 1e6
+        tin = counts.get((r["model"], r["params"]["messages"][0]["content"]), input_token_bound(r))
+        total += tin * pin / 1e6 + C.MAX_TOKENS * pout / 1e6
     return total
 
 

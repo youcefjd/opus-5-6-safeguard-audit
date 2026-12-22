@@ -1,6 +1,6 @@
 {
   "budget_usd": 6.0,
-  "spent_usd": 0.148933,
+  "spent_usd": 0.193135,
   "batches": [
     {
       "label": "S",
@@ -11,6 +11,12 @@
       "plan_hash": "72adaa698c63c4b855a887322d91a53644dc5258f4f05bf2cefe8000b2d21411",
       "ended_at": "2026-12-22T20:56:44+00:00",
       "actual_usd": 0.148933
+    },
+    {
+      "label": "DIAG",
+      "note": "Tier D diagnostic (D-053/D-054), not study data; runs/diagnostic/ledger.json. Added to spend so the $6 limit covers it (amendment 1, D-055).",
+      "actual_usd": 0.044202,
+      "worst_case_usd": 0.0
     }
   ],
   "frozen_commits": [

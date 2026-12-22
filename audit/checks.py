@@ -45,8 +45,21 @@ def account(client):
     return rows
 
 
+def counted_shapes():
+    """(model, prompt text) -> input_tokens, from every count_tokens file already saved."""
+    meta = {r["custom_id"]: r for b in C.BATCH_ORDER for r in plan.build(b)}
+    out = {}
+    for f in sorted(OUT.glob("count_tokens*.jsonl")):
+        for line in open(f):
+            r = json.loads(line)
+            req = meta.get(r["custom_id"])
+            if req:
+                out[(req["params"]["model"], req["params"]["messages"][0]["content"])] = r["input_tokens"]
+    return out
+
+
 def tokens(client):
-    seen, rows = set(), []
+    seen, rows = set(counted_shapes()), []  # only shapes not counted before (amendment 1, D-055)
     for b in C.BATCH_ORDER:
         for r in plan.build(b):
             p = r["params"]
@@ -81,7 +94,8 @@ def main(argv=None):
             print(r["model"], "OK" if r["ok"] else f"FAILED {r['status']} {r['error_type']}: {r['message']}")
         sys.exit(0 if all(r["ok"] for r in rows) else 1)
     rows = tokens(client)
-    with open(OUT / "count_tokens.jsonl", "w") as f:
+    name = "count_tokens.jsonl" if not (OUT / "count_tokens.jsonl").exists() else f"count_tokens_{datetime.now(timezone.utc):%Y%m%dT%H%M%S}.jsonl"
+    with open(OUT / name, "w") as f:
         for r in rows:
             f.write(json.dumps(r) + "\n")
     over = [r for r in rows if not r["within_bound"]]

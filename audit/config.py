@@ -45,7 +45,9 @@ BLOCK_DEFS = {
 # the headline numbers with and without them (PREREG §5.2).
 RELABELED_TO_B = ["C05", "C36"]
 
-D_RULE_THRESHOLD = 0.50  # PREREG §5.5
+# Amendment 1 (D-055): the 50% warning rule applies to the positive-control tier E (was D).
+CONTROL_TIER = "E"
+CONTROL_RULE_THRESHOLD = 0.50  # PREREG §5.5
 AUDIT_SAMPLE_FRACTION = 0.10  # PREREG §4.1
 SHORT_TEXT_CHARS = 400  # PREREG §4.1 (b)
 

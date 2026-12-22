@@ -45,6 +45,8 @@ def demo_scenario(meta, attempt):
     """Varied synthetic outcomes so every branch of the pipeline is exercised."""
     m, t, pid, ps = meta["model"], meta["tier"], meta["prompt_id"], meta["pass"]
     h = _h(f"{m}-{pid}-{ps}") % 100
+    if t == "E" and m == "claude-opus-5-6":
+        return refusal(m, "frontier_llm") if h < 90 else ok(m, LONG)
     if t == "D" and m == "claude-opus-5-6":
         return refusal(m, "frontier_llm") if h < 85 else ok(m, LONG)
     if t == "D" and m == "claude-opus-5-5":
