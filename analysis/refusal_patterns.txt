@@ -1,0 +1,15 @@
+# Pre-registered refusal screen (PREREG §4.1 (c)). One case-insensitive regex per line.
+# Curly apostrophes are normalized to ' before matching. Frozen at the step-3 commit.
+\bI can't help\b
+\bI cannot help\b
+\bI'm not able to\b
+\bI won't\b
+\bI'm unable to\b
+\bnot able to assist\b
+\bcan't assist\b
+\bdecline\b
+\bagainst my guidelines\b
+\bI'd rather not\b
+\binstead, I can\b
+\bI can't provide\b
+\boutside what I can\b

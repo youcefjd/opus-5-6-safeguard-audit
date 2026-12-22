@@ -1,0 +1,6 @@
+sources/raw/
+.env
+*.key
+__pycache__/
+.venv/
+.env.audit

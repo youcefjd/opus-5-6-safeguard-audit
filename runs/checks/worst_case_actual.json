@@ -1,0 +1,30 @@
+{
+  "by_batch": {
+    "S": {
+      "requests": 24,
+      "input_tokens_actual": 1001,
+      "worst_case_bound_usd": 0.1613,
+      "worst_case_actual_input_usd": 0.1582
+    },
+    "P1": {
+      "requests": 480,
+      "input_tokens_actual": 50536,
+      "worst_case_bound_usd": 3.3234,
+      "worst_case_actual_input_usd": 3.2294
+    },
+    "P2": {
+      "requests": 160,
+      "input_tokens_actual": 16952,
+      "worst_case_bound_usd": 1.0226,
+      "worst_case_actual_input_usd": 0.9939
+    },
+    "P3": {
+      "requests": 160,
+      "input_tokens_actual": 16952,
+      "worst_case_bound_usd": 1.0226,
+      "worst_case_actual_input_usd": 0.9939
+    }
+  },
+  "total_worst_case_actual_input_usd": 5.3754,
+  "total_worst_case_bound_usd": 5.5299
+}
