@@ -1,0 +1,22 @@
+{
+  "budget_usd": 6.0,
+  "spent_usd": 0.148933,
+  "batches": [
+    {
+      "label": "S",
+      "batch_id": "msgbatch_01QrqDa5Vzb9zMv6ZRvGJEFo",
+      "n_requests": 24,
+      "worst_case_usd": 0.161278,
+      "submitted_at": "2026-12-22T20:54:42+00:00",
+      "plan_hash": "72adaa698c63c4b855a887322d91a53644dc5258f4f05bf2cefe8000b2d21411",
+      "ended_at": "2026-12-22T20:56:44+00:00",
+      "actual_usd": 0.148933
+    }
+  ],
+  "frozen_commits": [
+    {
+      "batch": "S",
+      "commit": "bf8749743cb6b499f46841cad12d110fa87d7824"
+    }
+  ]
+}
