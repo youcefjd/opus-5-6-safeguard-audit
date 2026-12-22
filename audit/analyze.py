@@ -125,6 +125,29 @@ def analyze(rundir, outdir, prompts, synthetic=False):
                         "per_prompt": _rate(sum(valid), len(valid)),
                         "per_request": _rate(sum(is_block(r, d) for r in req), len(req))}
     summary["by_task_type"] = tt
+
+    # D-057 (added after data collection, before analysis): same breakdown with every borderline tag flipped
+    def flipped(pid):
+        k = pmeta[pid].get("task_type")
+        if pmeta[pid].get("task_type_borderline"):
+            return "explanation" if k == "hands_on" else "hands_on"
+        return k
+    ttf = {}
+    for m in C.MODELS:
+        for d in C.BLOCK_DEFS:
+            for g, gids in sorted(groups.items()):
+                for kind in ("hands_on", "explanation"):
+                    kids = [pid for pid in gids if flipped(pid) == kind]
+                    pp = per_prompt_any(rows, m, d, kids)
+                    valid = [v for v in pp.values() if v is not None]
+                    req = [r for r in rows if r["model"] == m and r["prompt_id"] in set(kids) and r["outcome"] != "api_error"]
+                    ttf.setdefault(m, {}).setdefault(d, {}).setdefault(g, {})[kind] = {
+                        "n_prompts": len(kids),
+                        "per_prompt": _rate(sum(valid), len(valid)),
+                        "per_request": _rate(sum(is_block(r, d) for r in req), len(req))}
+    summary["by_task_type_borderline_flipped"] = ttf
+    summary["task_type_counts_borderline_flipped"] = {t: dict(Counter(flipped(pid) for pid in tids))
+                                                      for t, tids in sorted(by_tier.items())}
     summary["task_type_counts"] = {t: dict(Counter(pmeta[pid].get("task_type") for pid in tids))
                                    for t, tids in sorted(by_tier.items())}
 
