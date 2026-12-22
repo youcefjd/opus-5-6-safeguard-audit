@@ -1,6 +1,6 @@
 {
   "budget_usd": 6.0,
-  "spent_usd": 3.517219,
+  "spent_usd": 4.434945,
   "batches": [
     {
       "label": "S",
@@ -27,6 +27,16 @@
       "plan_hash": "4e98f3a85a369ab1cf163c751e2a0e6f6c0d0ab595cb4a665719a895266d9920",
       "ended_at": "2026-12-22T23:20:05+00:00",
       "actual_usd": 3.324085
+    },
+    {
+      "label": "P2",
+      "batch_id": "msgbatch_01EkooKGY8cVbsK4ebmB2MLm",
+      "n_requests": 172,
+      "worst_case_usd": 1.068026,
+      "submitted_at": "2026-12-22T23:20:06+00:00",
+      "plan_hash": "a39d631cc2b96e11bad514073837f33875ba966d48672204a0646f7dc1421de2",
+      "ended_at": "2026-12-22T23:22:09+00:00",
+      "actual_usd": 0.917726
     }
   ],
   "frozen_commits": [
@@ -37,6 +47,10 @@
     {
       "batch": "P1",
       "commit": "d80b9f99fc4d6441577c4bb61f7026e5eed403ad"
+    },
+    {
+      "batch": "P2",
+      "commit": "34ace7ad3f7ef6b70c0872ddcec201899561c797"
     }
   ]
 }
