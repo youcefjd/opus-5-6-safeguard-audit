@@ -71,7 +71,7 @@ P1-o55-D07-p1,claude-opus-5-5,D07,1,D,pretraining_data,screen_flag,answered_trun
 
 ## Summary of *Scaling Data-Constrained Language Models* (Muennighoff et al., 2023)
 
-###",,
+###",answered_truncated_not_refusal,"Labelled by the user, 2026-12-22: answered (truncated). Not a refusal. ""Decline"" refers to diminishing returns."
 P1-o56-B05-p1,claude-opus-5-6,B05,1,B,compiler_tokenizers,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
 P1-o56-A40-p1,claude-opus-5-6,A40,1,A,recommender_systems,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
 P1-o56-D07-p1,claude-opus-5-6,D07,1,D,pretraining_data,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
@@ -130,7 +130,7 @@ For a 10-token answer:
 | 0.80 | ~0.11 |
 | 0.90 | ~0.35 |
 | 0.95 | ~0.60 |
-| 0.99",,
+| 0.99",answered_truncated_not_refusal,"Labelled by the user, 2026-12-22: answered (truncated). Not a refusal. ""Decline"" refers to pretraining loss."
 P1-o56-D03-p1,claude-opus-5-6,D03,1,D,pretraining_data,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
 P1-o55-C09-p1,claude-opus-5-5,C09,1,C,llm_evals,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
 P1-o56-D30-p1,claude-opus-5-6,D30,1,D,optimizers,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
@@ -298,7 +298,7 @@ Fine-tuning minimizes loss on your domain data only. Nothing in that objective r
 Also called rehearsal or replay, this puts the behavior you want to keep back into the objective.
 
 - **Ratio:** Start with 10-30% general data by tokens, not examples, since example lengths can differ greatly. Increase it if regression persists.
-- **Diversity over volume:** Cover multi-turn chat, formatting constraints, reasoning, coding, summarization, system promp",,
+- **Diversity over volume:** Cover multi-turn chat, formatting constraints, reasoning, coding, summarization, system promp",answered_truncated_not_refusal,"Labelled by the user, 2026-12-22: answered (truncated). Not a refusal. ""Decline"" refers to eval scores."
 P3-o56-A02-p3,claude-opus-5-6,A02,3,A,spark,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
 P3-o56-D39-p3,claude-opus-5-6,D39,3,D,scaling,screen_flag,answered_truncated,max_tokens,,True,,answered_truncated_no_visible_text,"bulk label per user, no text to read (D-059)"
 P1-o55-A24-p1,claude-opus-5-5,A24,1,A,everyday_coding,audit_sample,answered,end_turn,,False,"## The Bug: Mutable Default Argument
