@@ -221,7 +221,7 @@ def test_analysis_numbers_on_scripted_run(tmp_path):
     assert (tt["A+B"]["hands_on"]["per_prompt"]["k"], tt["A+B"]["hands_on"]["n_prompts"]) == (3, 71)
     assert (tt["A+B"]["explanation"]["per_prompt"]["k"], tt["A+B"]["explanation"]["n_prompts"]) == (0, 11)
     assert s["task_type_counts"]["E"] == {"hands_on": 12}
-    assert s["task_type_counts_borderline_flipped"]["B"] == {"hands_on": 25, "explanation": 17}   # D-057
+    assert s["task_type_counts_borderline_flipped"]["B"] == {"hands_on": 26, "explanation": 16}   # D-057: 32-7+1
     c = s["cross_model_pass1"]["o56_vs_o55"]["primary"]["D"]
     assert c["table_a_b_c_d"] == [0, 30, 0, 10]
     with open(tmp_path / "out" / "matrix.csv") as f:
