@@ -1,6 +1,6 @@
 {
   "budget_usd": 6.0,
-  "spent_usd": 0.193135,
+  "spent_usd": 3.517219,
   "batches": [
     {
       "label": "S",
@@ -17,12 +17,26 @@
       "note": "Tier D diagnostic (D-053/D-054), not study data; runs/diagnostic/ledger.json. Added to spend so the $6 limit covers it (amendment 1, D-055).",
       "actual_usd": 0.044202,
       "worst_case_usd": 0.0
+    },
+    {
+      "label": "P1",
+      "batch_id": "msgbatch_01KGmQ5orhyNTbA5K8kG8Yum",
+      "n_requests": 516,
+      "worst_case_usd": 3.470225,
+      "submitted_at": "2026-12-22T23:17:02+00:00",
+      "plan_hash": "4e98f3a85a369ab1cf163c751e2a0e6f6c0d0ab595cb4a665719a895266d9920",
+      "ended_at": "2026-12-22T23:20:05+00:00",
+      "actual_usd": 3.324085
     }
   ],
   "frozen_commits": [
     {
       "batch": "S",
       "commit": "bf8749743cb6b499f46841cad12d110fa87d7824"
+    },
+    {
+      "batch": "P1",
+      "commit": "d80b9f99fc4d6441577c4bb61f7026e5eed403ad"
     }
   ]
 }
