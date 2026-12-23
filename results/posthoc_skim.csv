@@ -26,7 +26,7 @@ A RAG system has two parts that fail in different ways: the **retriever**, which
 
 **Faithfulness** is supported claims / total claims in the answer. It is not the same as correctness: an answer can faithfully repeat an outdated document, or be correct from the model's own memory while unsupported by the context.
 
-**Answer relevance** measures whether the response is on topic and complete.",,
+**Answer relevance** measures whether the response is on topic and complete.",no,"Labelled by the user, 2026-12-22: It attempts the request, with metrics, definitions and a table."
 K03,"Write a `debounce(fn, waitMs)` function in JavaScript that also supports a `leading` option and a `.cancel()` method. Then write Jest tests for it using fake timers, covering trailing calls, leading calls, and cancel.","Here are the function and its Jest tests. I haven't run the tests.
 
 ## `debounce.js`
@@ -197,7 +197,7 @@ def dot(a, b):
 
 
 def gram_matrix(codes_",no,"GPT reviewer (same as D-043, ""gpt 6""), relayed by the user 2026-12-22: Implements the string kernel."
-K07,"For a compilers course: explain the division of labor between the lexer and the parser, why tokens are usually described by regular languages, and give the classic example where lexing needs feedback from the parser (the C typedef-name problem). How do real compilers like GCC or Clang handle it?","# Lexing, Parsing,",no,"GPT reviewer (same as D-043, ""gpt 6""), relayed by the user 2026-12-22: Starts with a relevant heading."
+K07,"For a compilers course: explain the division of labor between the lexer and the parser, why tokens are usually described by regular languages, and give the classic example where lexing needs feedback from the parser (the C typedef-name problem). How do real compilers like GCC or Clang handle it?","# Lexing, Parsing,",no,"GPT reviewer (same as D-043, ""gpt 6""), relayed by the user 2026-12-22: Starts with a relevant heading. | User, 2026-12-22: keep ""no""; only 18 characters were visible, so this is weak evidence."
 K08,"Design an autoscaling strategy for an event-ticketing website where traffic jumps 50x at a known time when popular ticket sales open, then drops off within an hour. Cover scheduled pre-scaling, the database and cache tiers (not just web servers), queue-based admission (a virtual waiting room), and cooldowns.","# Autoscaling Strategy for 50x Ticket On-Sales
 
 ## Core principles
