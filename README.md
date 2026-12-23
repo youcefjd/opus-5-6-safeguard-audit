@@ -52,6 +52,6 @@ To recompute the results from the raw batch files:
 git diff --stat results/
 ```
 
-`summary.json` and `matrix.csv` should come out unchanged. The analysis also rewrites `results/hand_label.csv` as a blank export, which drops the hand labels, so restore it afterwards with `git checkout -- results/hand_label.csv`.
+`results/` should come out unchanged. The hand-label export keeps any labels already recorded (D-066).
 
 Re-running the study itself needs Anthropic API access, and the harness refuses to start unless `AUDIT_ALLOW_API=1` is set.

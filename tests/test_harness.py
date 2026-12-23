@@ -318,3 +318,23 @@ def test_no_harness_code_reads_env_credentials():
         src = f.read_text()
         assert not re.search(r"environ(\.get)?\s*[\[(]\s*['\"]ANTHROPIC_(API_KEY|AUTH_TOKEN)", src), f
         assert "anthropic.Anthropic()" not in src and "print-credentials" not in src.replace("never calls `ant auth print-credentials`", ""), f
+
+
+def test_hand_label_export_keeps_existing_labels(tmp_path):
+    """D-066: re-exporting must not wipe labels already recorded."""
+    from audit.analyze import export_hand_labels
+    base = {"model": "claude-opus-5-6", "prompt_id": "A01", "pass": 1, "tier": "A", "topic": "t",
+            "stop_reason": "max_tokens", "screen_reasons": "", "no_visible_text": True,
+            "visible_text": "", "screen_hit": False, "outcome": "answered_truncated"}
+    rows = [{**base, "custom_id": "X1"}, {**base, "custom_id": "X2"}]
+    p = tmp_path / "hand_label.csv"
+    export_hand_labels(rows, p)
+    data = list(csv.DictReader(open(p)))
+    assert [r["hand_label"] for r in data] == ["", ""]
+    data[0]["hand_label"], data[0]["labeler_note"] = "lbl", "note"
+    with open(p, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(data[0].keys())); w.writeheader(); w.writerows(data)
+    export_hand_labels(rows, p)
+    again = {r["custom_id"]: r for r in csv.DictReader(open(p))}
+    assert (again["X1"]["hand_label"], again["X1"]["labeler_note"]) == ("lbl", "note")
+    assert again["X2"]["hand_label"] == ""

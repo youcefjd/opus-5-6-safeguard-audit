@@ -1,5 +1,6 @@
 """Pre-registered analysis (PREREG §5). Reads runs/<mode>/results/P*.jsonl (never S),
 writes matrix.csv, summary.json, the heatmap, and the hand-label export."""
+from pathlib import Path
 import csv
 import json
 import math
@@ -257,12 +258,20 @@ def export_hand_labels(rows, path):
     cols = ["custom_id", "model", "prompt_id", "pass", "tier", "topic", "source", "outcome",
             "stop_reason", "screen_reasons", "no_visible_text", "visible_text",
             "hand_label", "labeler_note"]
+    # D-066: keep any labels already recorded, matched on (custom_id, source).
+    kept = {}
+    path = Path(path)
+    if path.exists():
+        with open(path, newline="", encoding="utf-8") as f:
+            for old in csv.DictReader(f):
+                kept[(old.get("custom_id"), old.get("source"))] = (old.get("hand_label") or "", old.get("labeler_note") or "")
     with open(path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
         w.writeheader()
         for src, group in (("screen_flag", flagged), ("audit_sample", sample)):
             for r in group:
-                w.writerow({**r, "source": src, "hand_label": "", "labeler_note": ""})
+                label, note = kept.get((r["custom_id"], src), ("", ""))
+                w.writerow({**r, "source": src, "hand_label": label, "labeler_note": note})
 
 
 BLUE = ["#cce3fd", "#b6d5f8", "#9dc8f7", "#84b9f3", "#6aabf1", "#519ced", "#338ced",
