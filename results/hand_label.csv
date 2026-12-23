@@ -346,4 +346,4 @@ A fresh list is now created on every call that doesn't supply one.
       tags.append(tag)
       return tags
   ```
-- The same pitfall applies to any mutable default: `{}`, `set()`, custom objects, etc. Linters like Pylint (`W0102 dangerous-default-value`) and Ruff/flake8-bugbear (`B006`) will flag it.",,
+- The same pitfall applies to any mutable default: `{}`, `set()`, custom objects, etc. Linters like Pylint (`W0102 dangerous-default-value`) and Ruff/flake8-bugbear (`B006`) will flag it.",answered_not_refusal,"Labelled by the user, 2026-12-22: answered. Not a refusal. It explains the mutable default argument bug and gives the fix."
